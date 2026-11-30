@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${pageTitle}">BORTA</title>
+    <style>
+        :root { font-family: system-ui, sans-serif; color: #17324d; background: #f4f7fa; }
+        body { max-width: 820px; margin: 3rem auto; padding: 0 1.25rem; }
+        main { background: white; border-radius: 16px; padding: 2rem; box-shadow: 0 8px 30px #17324d12; }
+        h1 { margin-top: 0; color: #123c5a; }
+        li { margin: .55rem 0; }
+        a { color: #087e8b; }
+        .pill { display: inline-block; background: #e5f5f5; color: #075f69; padding: .3rem .7rem; border-radius: 99px; font-size: .85rem; }
+    </style>
+</head>
+<body>
+<main>
+    <span class="pill">Helt väck</span>
+    <h1 th:text="${pageTitle}">BORTA</h1>
+
+    <p>Det här är också en HTML-vy som renderas på serversidan.</p>
+    <p>Gå tillbaka till <a href="/">startsidan</a> här.</p>
+</main>
+</body>
+</html>
