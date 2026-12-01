@@ -10,10 +10,10 @@ public class Payment {
 
     protected Payment(){}
 
-    public Payment(BigDecimal amount, PaymentType type, PaymentStatus status){
+    public Payment(BigDecimal amount, PaymentType type){
         setAmount(amount);
         setType(type);
-        setStatus(status);
+        this.status = PaymentStatus.PENDING;
     }
 
     public Long getId() {
@@ -47,10 +47,34 @@ public class Payment {
         return status;
     }
 
-    public void setStatus(PaymentStatus status) {
-        if(status == null){
-            throw new IllegalArgumentException(" Payment status can not be null.");
+    public void startProcessing() {
+        if (status != PaymentStatus.PENDING) {
+            throw new IllegalStateException(
+                    "Payment cannot be processed"
+            );
         }
-        this.status = status;
+
+        this.status = PaymentStatus.PROCESSING;
     }
+
+    public void complete() {
+        if (status != PaymentStatus.PROCESSING) {
+            throw new IllegalStateException(
+                    "Payment cannot be completed"
+            );
+        }
+
+        this.status = PaymentStatus.COMPLETED;
+    }
+
+    public void fail() {
+        if (status != PaymentStatus.PROCESSING) {
+            throw new IllegalStateException(
+                    "Payment cannot fail from this state"
+            );
+        }
+
+        this.status = PaymentStatus.FAILED;
+    }
+
 }
