@@ -1,16 +1,35 @@
 package org.paymentflow.paymentflow.model;
 
-import java.math.BigDecimal;
+import jakarta.persistence.*;
 
+import java.math.BigDecimal;
+import java.util.UUID;
+
+@Entity
+@Table(name="payment")
 public class Payment {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(name = "payment_id", nullable = false, unique = true)
+    private String paymentId;
+
+    @Column(name = "amount", nullable = false, precision = 12, scale = 2)
     private BigDecimal amount;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "type", nullable = false, length = 30)
     private PaymentType type;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false, length = 30)
     private PaymentStatus status;
 
     protected Payment(){}
 
     public Payment(BigDecimal amount, PaymentType type){
+        this.paymentId = UUID.randomUUID().toString();
         setAmount(amount);
         setType(type);
         this.status = PaymentStatus.PENDING;
@@ -20,12 +39,21 @@ public class Payment {
         return id;
     }
 
+    public String getPaymentId() {
+        return paymentId;
+    }
 
     public BigDecimal getAmount() {
         return amount;
     }
 
     public void setAmount(BigDecimal amount) {
+        if (status != null && status != PaymentStatus.PENDING) {
+            throw new IllegalStateException(
+                    "Cannot modify amount after processing has started"
+            );
+        }
+
         if(amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException(" Amount must be greater than zero");
         }
@@ -37,9 +65,16 @@ public class Payment {
     }
 
     public void setType(PaymentType type) {
-        if(type == null){
-            throw new IllegalArgumentException(" Payment type can not be null.");
+        if (status != null && status != PaymentStatus.PENDING) {
+            throw new IllegalStateException(
+                    "Cannot modify payment type after processing has started"
+            );
         }
+
+        if (type == null) {
+            throw new IllegalArgumentException("Payment type cannot be null");
+        }
+
         this.type = type;
     }
 
