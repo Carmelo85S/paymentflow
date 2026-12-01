@@ -114,7 +114,6 @@ public class Payment {
                     "Payment cannot fail from this state"
             );
         }
-
         this.status = PaymentStatus.FAILED;
     }
 
