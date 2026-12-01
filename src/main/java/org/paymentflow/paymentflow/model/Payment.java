@@ -14,6 +14,10 @@ public class Payment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
     @Column(name = "payment_id", nullable = false, unique = true)
     private String paymentId;
 
@@ -28,17 +32,22 @@ public class Payment {
     @Column(name = "status", nullable = false, length = 30)
     private PaymentStatus status;
 
+    public User getUser() {
+        return user;
+    }
+
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
     protected Payment(){}
 
-    public Payment(BigDecimal amount, PaymentType type){
+    public Payment(BigDecimal amount, PaymentType type, User user){
         this.paymentId = UUID.randomUUID().toString();
         setAmount(amount);
         setType(type);
         this.status = PaymentStatus.PENDING;
+        setUser(user);
     }
 
     public Long getId() {
@@ -51,6 +60,13 @@ public class Payment {
 
     public BigDecimal getAmount() {
         return amount;
+    }
+
+    public void setUser(User user) {
+        if(user == null){
+            throw new IllegalArgumentException("User cannot be null");
+        }
+        this.user = user;
     }
 
     public void setAmount(BigDecimal amount) {
@@ -117,4 +133,7 @@ public class Payment {
         this.status = PaymentStatus.FAILED;
     }
 
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
 }

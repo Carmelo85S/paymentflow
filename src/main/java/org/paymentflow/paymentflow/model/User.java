@@ -33,10 +33,10 @@ public class User {
     protected User() {}
 
     public User(String name, String lastName, String email, UserRole role) {
-        this.name = name;
-        this.lastName = lastName;
-        this.email = email;
-        this.role = role;
+        setName(name);
+        setLastName(lastName);
+        setEmail(email);
+        setRole(role);
     }
 
     public Long getId() {
@@ -48,6 +48,11 @@ public class User {
     }
 
     public void setName(String name) {
+        if(name == null || name.isBlank()){
+            throw new IllegalArgumentException(
+                " Name can not be null"
+            );
+        }
         this.name = name;
     }
 
@@ -56,6 +61,11 @@ public class User {
     }
 
     public void setLastName(String lastName) {
+        if(lastName == null || lastName.isBlank()){
+            throw new IllegalArgumentException(
+                    " Last name can not be null"
+            );
+        }
         this.lastName = lastName;
     }
 
@@ -64,6 +74,9 @@ public class User {
     }
 
     public void setEmail(String email) {
+        if(email == null || email.isBlank() || !email.contains("@")){
+            throw new IllegalArgumentException(" Invalid email");
+        }
         this.email = email;
     }
 
@@ -72,6 +85,10 @@ public class User {
     }
 
     public void setRole(UserRole role) {
+        if(role == null){
+            throw new IllegalArgumentException(" Role can not be null");
+
+        }
         this.role = role;
     }
 
