@@ -40,15 +40,21 @@ public class Payment {
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "payment_request_id", nullable = false)
+    private PaymentRequest paymentRequest;
+
     protected Payment(){}
 
-    public Payment(BigDecimal amount, PaymentType type, User user){
+    public Payment(BigDecimal amount, PaymentType type, User user, PaymentRequest paymentRequest){
         this.paymentId = UUID.randomUUID().toString();
         setAmount(amount);
         setType(type);
         this.status = PaymentStatus.PENDING;
         setUser(user);
+        setPaymentRequest(paymentRequest);
     }
+
 
     public Long getId() {
         return id;
@@ -56,6 +62,22 @@ public class Payment {
 
     public String getPaymentId() {
         return paymentId;
+    }
+
+    public PaymentRequest getPaymentRequest() {
+        return paymentRequest;
+    }
+
+    public void setPaymentRequest(PaymentRequest paymentRequest) {
+        if(paymentRequest == null){
+            throw new IllegalArgumentException(" Payment request can not be null");
+        }
+
+        if(user != null && user.getId().equals(paymentRequest.getReceiver().getId())){
+            throw new IllegalArgumentException(" Payment user must match payment request receiver");
+        }
+
+        this.paymentRequest = paymentRequest;
     }
 
     public BigDecimal getAmount() {

@@ -1,0 +1,10 @@
+CREATE TABLE payment_request(
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    created_by BIGINT NOT NULL REFERENCES users(id),
+    receiver_id BIGINT NOT NULL REFERENCES users(id),
+    amount NUMERIC(12, 2) NOT NULL CHECK (amount > 0),
+    description VARCHAR (255) NOT NULL,
+    status VARCHAR(30) NOT NULL,
+    due_date TIMESTAMP NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+)

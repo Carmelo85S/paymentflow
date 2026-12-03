@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Details | PayFlow</title>
+</head>
+<body>
+
+<header>
+    <h1>PayFlow</h1>
+    <nav>
+        <a th:href="@{/}">Dashboard</a>
+        <a th:href="@{/transactions}">Transactions</a>
+    </nav>
+</header>
+
+<main>
+    <h2>Payment Details</h2>
+
+    <section>
+        <h3>Transaction Information</h3>
+
+        <p>Payment ID:
+            <span th:text="${transaction.paymentId}"></span>
+        </p>
+
+        <p>Amount:
+            <span th:text="${transaction.amount}"></span>
+        </p>
+
+        <p>Type:
+            <span th:text="${transaction.type}"></span>
+        </p>
+
+        <p>Status:
+            <span th:text="${transaction.status}"></span>
+        </p>
+
+        <p>Created At:
+            <span th:text="${transaction.createdAt}"></span>
+        </p>
+    </section>
+
+    <section>
+        <h3>User Information</h3>
+
+        <p>Name:
+            <span th:text="${transaction.user.name + ' ' + transaction.user.lastName}"></span>
+        </p>
+
+        <p>Email:
+            <span th:text="${transaction.user.email}"></span>
+        </p>
+    </section>
+
+    <a th:href="@{/transactions}">Back to Transactions</a>
+</main>
+
+</body>
+</html>
