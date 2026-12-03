@@ -61,7 +61,7 @@ public class PaymentRequest {
     public User getCreatedBy() {
         return createdBy;
     }
-    
+
     public User getReceiver() {
         return receiver;
     }
@@ -99,11 +99,11 @@ public class PaymentRequest {
 
     public void setDescription(String description) {
         if(description == null || description.isBlank()){
-            throw new IllegalArgumentException(" Descriptios can not be empty");
+            throw new IllegalArgumentException(" Descriptios can not be empty.");
         }
 
         if(description.length() > 255){
-            throw new IllegalArgumentException(" Description can not exceed 255 characters");
+            throw new IllegalArgumentException(" Description can not exceed 255 characters.");
         }
         this.description = description;
     }
@@ -112,11 +112,35 @@ public class PaymentRequest {
         return status;
     }
 
-    public void setStatus(PaymentRequestStatus status) {
-        if(status == null){
-            throw new IllegalArgumentException(" Status can not be null");
+
+    public void markAsPaid(){
+        if(status != PaymentRequestStatus.PENDING){
+            throw new IllegalStateException(" Request is not pending.");
         }
-        this.status = status;
+        this.status = PaymentRequestStatus.PAID;
+    }
+
+    public void markAsExpired(){
+        if(status != PaymentRequestStatus.PENDING){
+            throw new IllegalStateException(" Only pending request can expire.");
+        }
+
+        if(LocalDateTime.now().isBefore(dueDate)){
+            throw new IllegalStateException(" Payment request has not reached its due date");
+        }
+
+        this.status = PaymentRequestStatus.EXPIRED;
+
+    }
+
+    public void cancel() {
+        if (status != PaymentRequestStatus.PENDING) {
+            throw new IllegalStateException(
+                    "Only pending requests can be cancelled"
+            );
+        }
+
+        this.status = PaymentRequestStatus.CANCELLED;
     }
 
     public LocalDateTime getDueDate() {

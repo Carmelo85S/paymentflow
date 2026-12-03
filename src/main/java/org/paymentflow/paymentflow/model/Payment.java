@@ -48,11 +48,11 @@ public class Payment {
 
     public Payment(BigDecimal amount, PaymentType type, User user, PaymentRequest paymentRequest){
         this.paymentId = UUID.randomUUID().toString();
-        setAmount(amount);
-        setType(type);
-        this.status = PaymentStatus.PENDING;
         setUser(user);
         setPaymentRequest(paymentRequest);
+        setAmount(paymentRequest.getAmount());
+        setType(type);
+        this.status = PaymentStatus.PENDING;
     }
 
 
@@ -73,7 +73,7 @@ public class Payment {
             throw new IllegalArgumentException(" Payment request can not be null");
         }
 
-        if(user != null && user.getId().equals(paymentRequest.getReceiver().getId())){
+        if(user != null && !user.getId().equals(paymentRequest.getReceiver().getId())){
             throw new IllegalArgumentException(" Payment user must match payment request receiver");
         }
 
