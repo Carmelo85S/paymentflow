@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Payment Request | PayFlow</title>
+</head>
+<body>
+
+<h1>Create Payment Request</h1>
+
+<form th:action="@{/payment-requests}" method="post">
+
+    <div>
+        <label for="receiverId">Select recipient</label>
+        <select id="receiverId" name="receiverId" required>
+            <option value="">-- Select user --</option>
+
+            <option th:each="user : ${users}"
+                    th:value="${user.id}"
+                    th:text="${user.name + ' ' + user.lastName}">
+            </option>
+        </select>
+    </div>
+
+    <div>
+        <label for="amount">Amount (SEK)</label>
+        <input type="number"
+               id="amount"
+               name="amount"
+               min="0.01"
+               step="0.01"
+               placeholder="0.00"
+               required>
+    </div>
+
+    <div>
+        <label for="description">Description</label>
+        <input type="text"
+               id="description"
+               name="description"
+               maxlength="255"
+               placeholder="What is this payment for?"
+               required>
+    </div>
+
+    <div>
+        <label for="dueDate">Due date</label>
+        <input type="datetime-local"
+               id="dueDate"
+               name="dueDate"
+               required>
+    </div>
+
+    <button type="submit">Create Payment Request</button>
+
+</form>
+
+<a th:href="@{/}">Back to home</a>
+
+</body>
+</html>

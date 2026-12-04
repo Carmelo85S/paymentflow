@@ -151,6 +151,12 @@ public class PaymentRequest {
         if(dueDate == null){
             throw new IllegalArgumentException(" Due date can not be null");
         }
+
+        if(!dueDate.isAfter(LocalDateTime.now())){
+            throw new IllegalArgumentException(
+                    " Due date must be in the future."
+            );
+        }
         this.dueDate = dueDate;
     }
 
