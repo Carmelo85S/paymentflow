@@ -3,60 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
     <title>Create Payment Request | PayFlow</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
+
 <body>
 
-<h1>Create Payment Request</h1>
+<header>
+    <div class="container header-content">
+        <h1 class="logo">Payment<span>Flow</span></h1>
 
-<form th:action="@{/payment-requests}" method="post">
-
-    <div>
-        <label for="receiverId">Select recipient</label>
-        <select id="receiverId" name="receiverId" required>
-            <option value="">-- Select user --</option>
-
-            <option th:each="user : ${users}"
-                    th:value="${user.id}"
-                    th:text="${user.name + ' ' + user.lastName}">
-            </option>
-        </select>
+        <nav>
+            <a th:href="@{/logout}" class="nav-button">Logout</a>
+        </nav>
     </div>
+</header>
 
-    <div>
-        <label for="amount">Amount (SEK)</label>
-        <input type="number"
-               id="amount"
-               name="amount"
-               min="0.01"
-               step="0.01"
-               placeholder="0.00"
-               required>
-    </div>
+<main class="page-container">
 
-    <div>
-        <label for="description">Description</label>
-        <input type="text"
-               id="description"
-               name="description"
-               maxlength="255"
-               placeholder="What is this payment for?"
-               required>
-    </div>
+    <h2 class="page-title">Create Payment Request</h2>
 
-    <div>
-        <label for="dueDate">Due date</label>
-        <input type="datetime-local"
-               id="dueDate"
-               name="dueDate"
-               required>
-    </div>
+    <section class="form-card">
 
-    <button type="submit">Create Payment Request</button>
+        <form th:action="@{/payment-requests}" method="post">
 
-</form>
+            <div class="form-group">
+                <label for="receiverId">Select recipient</label>
 
-<a th:href="@{/}">Back to home</a>
+                <select id="receiverId" name="receiverId" required>
+                    <option value="">-- Select user --</option>
+
+                    <option th:each="user : ${users}"
+                            th:value="${user.id}"
+                            th:text="${user.name + ' ' + user.lastName}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="amount">Amount (SEK)</label>
+
+                <input type="number"
+                       id="amount"
+                       name="amount"
+                       min="0.01"
+                       step="0.01"
+                       placeholder="0.00"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+
+                <input type="text"
+                       id="description"
+                       name="description"
+                       maxlength="255"
+                       placeholder="What is this payment for?"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="dueDate">Due date</label>
+
+                <input type="datetime-local"
+                       id="dueDate"
+                       name="dueDate"
+                       required>
+            </div>
+
+            <button type="submit" class="submit-button">
+                CREATE PAYMENT REQUEST &raquo;
+            </button>
+
+        </form>
+
+        <a th:href="@{/}" class="back-link">Back to home</a>
+
+    </section>
+
+</main>
+
+<footer>
+    <p><strong>PaymentFlow</strong> &copy; 2026</p>
+    <p>Educational demonstration project. No real payments are processed.</p>
+</footer>
 
 </body>
 </html>

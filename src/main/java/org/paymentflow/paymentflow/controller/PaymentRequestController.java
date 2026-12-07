@@ -22,7 +22,7 @@ public class PaymentRequestController {
 
     @GetMapping("/new")
     public String showCreateForm(Model model){
-        model.addAttribute("users", userRepository.findUserByRole(USER));
+        model.addAttribute("users", userRepository.findAllUserByRole(USER));
         return "payment-request-form";
     }
 }

@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+  <title th:text="${title}">PaymentFlow</title>
+
+</head>
+
+<body>
+
+<header>
+  <div class="container header-content">
+    <h1 class="logo">Payment<span>Flow</span></h1>
+
+    <nav>
+      <a th:href="@{/}">Home</a>
+      <a href="#features">Features</a>
+      <a th:href="@{/login}" class="nav-button">Sign in</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <div class="container">
+    <section class="hero">
+
+      <div>
+        <span class="eyebrow">PAYMENT MANAGEMENT SYSTEM</span>
+
+        <h2>Manage payments. Keep everything under control.</h2>
+
+        <p th:text="${description}">
+          A centralized platform to manage payment requests,
+          track transactions and monitor payment activity.
+        </p>
+
+        <a th:href="@{/login}" class="primary-button">
+          ACCESS YOUR ACCOUNT &raquo;
+        </a>
+      </div>
+
+      <div class="dashboard">
+        <div class="dashboard-header">
+          <strong>Payment Overview</strong>
+          <span>DEMO</span>
+        </div>
+
+        <div class="dashboard-body">
+
+          <div class="balance">
+            <small>Total transactions</small>
+            <strong>248</strong>
+          </div>
+
+          <div class="transaction">
+            <span>Payment #1024</span>
+            <span class="status completed">COMPLETED</span>
+          </div>
+
+          <div class="transaction">
+            <span>Payment #1025</span>
+            <span class="status pending">PENDING</span>
+          </div>
+
+          <div class="transaction">
+            <span>Payment #1026</span>
+            <span class="status completed">COMPLETED</span>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <section class="features-section" id="features">
+    <div class="container">
+
+      <div class="section-title">
+        <span class="eyebrow">WHAT YOU CAN DO</span>
+        <h2>Everything in one place</h2>
+        <p>Tools designed to simplify payment management.</p>
+      </div>
+
+      <div class="feature-grid">
+
+        <article class="feature-card"
+                 th:each="feature : ${features}">
+          <h3 th:text="${feature}">Payment management</h3>
+          <p>
+            Manage your payment activities through
+            a simple and centralized interface.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p><strong>PaymentFlow</strong> &copy; 2026</p>
+  <p>Secure. Simple. Reliable.</p>
+  <p>Educational demonstration project. No real payments are processed.</p>
+</footer>
+
+</body>
+</html>
