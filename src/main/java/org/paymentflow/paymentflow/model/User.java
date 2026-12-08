@@ -26,17 +26,22 @@ public class User {
     @Column(name = "role", nullable = false, length = 30)
     private UserRole role;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "provider", nullable = false, length = 30)
+    private AuthProvider authProvider;
+
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
     protected User() {}
 
-    public User(String name, String lastName, String email, UserRole role) {
+    public User(String name, String lastName, String email, UserRole role, AuthProvider authProvider) {
         setName(name);
         setLastName(lastName);
         setEmail(email);
         setRole(role);
+        setAuthProvider(authProvider);
     }
 
     public Long getId() {
@@ -90,6 +95,17 @@ public class User {
 
         }
         this.role = role;
+    }
+
+    public AuthProvider getAuthProvider() {
+        return authProvider;
+    }
+
+    public void setAuthProvider(AuthProvider authProvider) {
+        if(authProvider == null){
+            throw new IllegalArgumentException(" Provider can not be null");
+        }
+        this.authProvider = authProvider;
     }
 
     public LocalDateTime getCreatedAt() {

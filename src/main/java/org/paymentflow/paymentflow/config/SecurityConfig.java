@@ -1,5 +1,9 @@
 package org.paymentflow.paymentflow.config;
 
+import org.paymentflow.paymentflow.model.AuthProvider;
+import org.paymentflow.paymentflow.model.User;
+import org.paymentflow.paymentflow.model.UserRole;
+import org.paymentflow.paymentflow.repository.UserRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.ParameterizedTypeReference;
@@ -18,11 +22,17 @@ import java.util.Map;
 
 @Configuration
 public class SecurityConfig {
+    private final UserRepository userRepository;
+
+    public SecurityConfig(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http,
-                                                   ClientRegistrationRepository clientRegistrationRepository,
-                                                   OAuth2AuthorizedClientService authorizedClientService) throws Exception {
+    public SecurityFilterChain securityFilterChain(
+            HttpSecurity http,
+            ClientRegistrationRepository clientRegistrationRepository,
+            OAuth2AuthorizedClientService authorizedClientService) throws Exception {
 
         DefaultOAuth2AuthorizationRequestResolver resolver =
                 new DefaultOAuth2AuthorizationRequestResolver(clientRegistrationRepository, "/oauth2/authorization");
@@ -54,22 +64,22 @@ public class SecurityConfig {
                             String provider = authToken.getAuthorizedClientRegistrationId(); // "google" o "github"
                             OAuth2User oauthUser = authToken.getPrincipal();
 
-                            String nome = null;
-                            String cognome = null;
+                            String name = null;
+                            String lastName = null;
                             String email = oauthUser.getAttribute("email");
-
                             if ("google".equals(provider)) {
-                                nome = oauthUser.getAttribute("given_name");
-                                cognome = oauthUser.getAttribute("family_name");
+                                name = oauthUser.getAttribute("given_name");
+                                lastName = oauthUser.getAttribute("family_name");
                             } else if ("github".equals(provider)) {
                                 String fullName = oauthUser.getAttribute("name");
                                 if (fullName != null && fullName.contains(" ")) {
                                     String[] parts = fullName.split(" ", 2);
-                                    nome = parts[0];
-                                    cognome = parts[1];
+                                    name = parts[0];
+                                    lastName = parts[1];
                                 } else {
-                                    nome = fullName != null ? fullName : oauthUser.getAttribute("login");
+                                    name = fullName != null ? fullName : oauthUser.getAttribute("login");
                                 }
+
 
 
                                 if (email == null) {
@@ -85,7 +95,8 @@ public class SecurityConfig {
                                             .header("Authorization", "Bearer " + accessToken)
                                             .header("Accept", "application/vnd.github+json")
                                             .retrieve()
-                                            .body(new ParameterizedTypeReference<>() {});
+                                            .body(new ParameterizedTypeReference<>() {
+                                            });
 
                                     if (emails != null) {
                                         email = emails.stream()
@@ -96,9 +107,26 @@ public class SecurityConfig {
                                     }
                                 }
                             }
+                            if (lastName == null || lastName.isBlank()) {
+                                lastName = "-";
+                            }
 
-                            System.out.println("Provider: " + provider + " | Name: " + nome + " | Last name: " + cognome + " | Email: " + email);
+                            if (email == null || email.isBlank()) {
+                                throw new IllegalStateException(" Not possible to retrieve email");
+                            }
+                            User user = userRepository.findByEmail(email).orElse(null);
 
+                            provider = authToken.getAuthorizedClientRegistrationId().toUpperCase(); // "google" o "github"
+
+                            if (user == null) {
+                                userRepository.save(new User(name, lastName, email, UserRole.USER, AuthProvider.valueOf(provider)));
+                            } else {
+                                user.setName(name);
+                                user.setLastName(lastName);
+                                user.setEmail(email);
+                                user.setAuthProvider(AuthProvider.valueOf(provider));
+                                userRepository.save(user);
+                            }
                             response.sendRedirect("/logged");
                         })
                         .permitAll()
