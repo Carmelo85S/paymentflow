@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>PaymentFlow - Stato Accesso</title>
+</head>
+<body style="font-family: sans-serif; padding: 2rem;">
+
+<!-- Messaggio dopo il logout -->
+<p th:if="${param.logout}" style="color: green;">
+    Logout effettuato con successo!
+</p>
+
+<!-- Se l'utente È già loggato -->
+<div th:if="${isLogged}">
+    <h2>Utente già loggato</h2>
+    <img th:src="${picture}" alt="Avatar" width="64" style="border-radius: 50%;" />
+    <p><strong>Nome:</strong> <span th:text="${name}"></span></p>
+    <p><strong>Email:</strong> <span th:text="${email}"></span></p>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Logout</button>
+    </form>
+</div>
+
+<!-- Se l'utente NON è loggato -->
+<div th:unless="${isLogged}">
+    <h2>Accedi a PaymentFlow</h2>
+    <a href="/oauth2/authorization/google">Accedi con Google</a>
+</div>
+
+</body>
+</html>

@@ -1,10 +1,47 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <title th:text="${title}">PaymentFlow</title>
 </head>
+
 <body>
-  <h1> Login </h1>
+
+<header>
+    <div class="container header-content">
+        <h1 class="logo">Payment<span>Flow</span></h1>
+
+        <nav>
+            <a th:href="@{/}">Home</a>
+            <a href="#features">Features</a>
+            <a th:href="@{/login}" class="nav-button">Sign in</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    <div class="container">
+        <section class="hero">
+            <div>
+                <span class="eyebrow">PAYMENT MANAGEMENT SYSTEM</span>
+
+                <h2>Login</h2>
+
+                <a class="primary-button" href="/oauth2/authorization/github">
+                    Continue with GitHub
+                </a>
+                <a class="primary-button" href="/oauth2/authorization/google">
+                    Continue with Google
+                </a>
+
+
+            </div>
+        </section>
+    </div>
+</main>
 </body>
 </html>

@@ -11,10 +11,10 @@
         <relativePath/>
     </parent>
 
-    <groupId>se.jensen</groupId>
-    <artifactId>l1-kickoff-demo</artifactId>
+    <groupId>org.paymentflow.paymentflow</groupId>
+    <artifactId>PaymentFlow</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>l1-kickoff-demo</name>
+    <name>PaymentFlow</name>
     <description>Minimal Spring Boot project for lesson 1 in Java continuation</description>
 
     <properties>
@@ -62,6 +62,12 @@
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-database-postgresql</artifactId>
         </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-oauth2-client</artifactId>
+        </dependency>
+
 
     </dependencies>
 
