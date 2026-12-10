@@ -1,9 +1,7 @@
 package org.paymentflow.paymentflow.controller;
 
 import jakarta.validation.Valid;
-import org.paymentflow.paymentflow.form.UserForm;
-import org.paymentflow.paymentflow.model.User;
-import org.paymentflow.paymentflow.repository.UserRepository;
+import org.paymentflow.paymentflow.form.UserFormRegister;
 import org.paymentflow.paymentflow.service.UserService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -25,13 +23,13 @@ public class RegisterController {
 
     @GetMapping
     public String showForm(Model model) {
-        model.addAttribute("userForm", new UserForm());
+        model.addAttribute("userForm", new UserFormRegister());
         return "register";
     }
 
     @PostMapping
     public String createUser(
-            @Valid @ModelAttribute("userForm") UserForm userForm,
+            @Valid @ModelAttribute("userFormRegister") UserFormRegister userFormRegister,
             BindingResult bindingResult,
             Model model) {
         System.out.println("Validation errors: " + bindingResult.getAllErrors());
@@ -40,7 +38,7 @@ public class RegisterController {
             addFormMetadata(model,"Create a new user", "/register", "Create user");
             return "register";
         }
-        userService.register(userForm);
+        userService.register(userFormRegister);
         return "redirect:/";
     }
 

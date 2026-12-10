@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import org.paymentflow.paymentflow.model.User;
 
-public class UserForm {
+public class UserFormRegister {
     @NotBlank(message = "Enter name")
     @Size(max = 100, message = "Name can contain max 30 characters.")
     private String name;
@@ -26,10 +26,10 @@ public class UserForm {
     @Size(max = 100, message = "Confirm password can contain max 50 characters.")
     private String confirmPassword;
 
-    public UserForm(){}
+    public UserFormRegister(){}
 
-    public static UserForm from(User user){
-        UserForm form = new UserForm();
+    public static UserFormRegister form (User user){
+        UserFormRegister form = new UserFormRegister();
         form.setName(form.getName());
         form.setLastName(form.getLastName());
         form.setEmail(form.getEmail());
@@ -70,10 +70,4 @@ public class UserForm {
     public void setConfirmPassword(String confirmPassword) {
         this.confirmPassword = confirmPassword;
     }
-
-
-
-
-
-
 }
