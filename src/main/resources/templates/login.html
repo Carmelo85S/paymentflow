@@ -1,14 +1,17 @@
 
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <link rel="stylesheet" th:href="@{/css/styles.css}">
-    <title th:text="${title}">PaymentFlow</title>
+
+    <title th:text="${title}">PaymentFlow - Login</title>
 </head>
 
-<body>
+<body class="auth-body">
 
 <header>
     <div class="container header-content">
@@ -20,64 +23,86 @@
     </div>
 </header>
 
-<main>
 
-    <div class="container">
-        <section class="hero">
-            <div>
-                <span class="eyebrow">PAYMENT MANAGEMENT SYSTEM</span>
+<main class="auth-main">
 
-                <h2>Login</h2>
+    <div class="auth-card">
 
-                <a class="primary-button" href="/oauth2/authorization/github">
-                    Continue with GitHub
-                </a>
-                <a class="primary-button" href="/oauth2/authorization/google">
-                    Continue with Google
-                </a>
-            </div>
-            <a th:href="@{/register}">Register here</a>
-        </section>
+        <!-- LEFT: EMAIL LOGIN -->
+        <section class="auth-left">
 
-        <section>
+            <span class="eyebrow">PAYMENT MANAGEMENT SYSTEM</span>
 
-            <section>
-                <div class="register-form">
-                    <h3>Login with Email</h3>
+            <h2>Welcome back</h2>
 
-                    <form th:action="@{/login}" method="post">
+            <p class="auth-description">
+                Sign in to access your PaymentFlow account.
+            </p>
 
-                        <div>
-                            <label for="email">Email</label>
-                            <input type="email"
-                                   id="email"
-                                   name="email"
-                                   required>
-                        </div>
+            <form th:action="@{/login}" method="post" class="auth-form">
 
-                        <div>
-                            <label for="password">Password</label>
-                            <input type="password"
-                                   id="password"
-                                   name="password"
-                                   required>
-                        </div>
-
-                        <div th:if="${param.error}">
-                            <p class="error-message">
-                                Invalid email or password.
-                            </p>
-                        </div>
-
-                        <button type="submit" class="primary-button">
-                            Login
-                        </button>
-
-                    </form>
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="name@example.com"
+                           autocomplete="email"
+                           required>
                 </div>
-            </section>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Enter your password"
+                           autocomplete="current-password"
+                           required>
+                </div>
+
+                <p class="error-message" th:if="${param.error}">
+                    Invalid email or password.
+                </p>
+
+                <button type="submit" class="auth-submit">
+                    LOGIN &raquo;
+                </button>
+
+            </form>
+
         </section>
+
+        <!-- RIGHT: SOCIAL LOGIN -->
+        <section class="auth-right">
+
+            <h3>Alternative login</h3>
+
+            <p>
+                You can also access your account using an external provider.
+            </p>
+
+            <a class="social-button github-button"
+               th:href="@{/oauth2/authorization/github}">
+                Continue with GitHub
+            </a>
+
+            <a class="social-button google-button"
+               th:href="@{/oauth2/authorization/google}">
+                Continue with Google
+            </a>
+
+            <div class="auth-register">
+                <p>Don't have an account?</p>
+                <a th:href="@{/register}">Create an account &raquo;</a>
+            </div>
+
+        </section>
+
     </div>
+
 </main>
+
+
 </body>
 </html>

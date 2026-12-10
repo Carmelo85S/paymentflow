@@ -1,10 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <link rel="stylesheet" th:href="@{/css/styles.css}">
-    <title th:text="${title}">PaymentFlow</title>
+
+    <title th:text="${title}">PaymentFlow - Register</title>
 </head>
 
 <body>
@@ -15,71 +19,118 @@
 
         <nav>
             <a th:href="@{/}">Home</a>
+            <a th:href="@{/login}" class="nav-button">Login</a>
         </nav>
-    </div>a
+    </div>
 </header>
 
-<main>
+<main class="auth-main">
 
-    <div class="container">
-        <section class="hero">
-            <div>
-                <span class="eyebrow">PAYMENT MANAGEMENT SYSTEM</span>
+    <div class="auth-card register-card">
 
-                <h2>Register</h2>
+        <!-- LEFT: REGISTRATION FORM -->
+        <section class="auth-left">
 
-                <a class="primary-button" href="/oauth2/authorization/github">
-                    Continue with GitHub
-                </a>
-                <a class="primary-button" href="/oauth2/authorization/google">
-                    Continue with Google
-                </a>
-            </div>
+            <span class="eyebrow">PAYMENT MANAGEMENT SYSTEM</span>
+
+            <h2>Create account</h2>
+
+            <p class="auth-description">
+                Register to start managing your payment activities.
+            </p>
+
+            <form th:action="@{/register}"
+                  th:object="${userForm}"
+                  method="post"
+                  class="auth-form">
+
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text"
+                           id="name"
+                           th:field="*{name}"
+                           autocomplete="given-name"
+                           required>
+                    <p class="field-error" th:errors="*{name}"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">Last name</label>
+                    <input type="text"
+                           id="lastName"
+                           th:field="*{lastName}"
+                           autocomplete="family-name"
+                           required>
+                    <p class="field-error" th:errors="*{lastName}"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email"
+                           id="email"
+                           th:field="*{email}"
+                           autocomplete="email"
+                           required>
+                    <p class="field-error" th:errors="*{email}"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password"
+                           id="password"
+                           th:field="*{password}"
+                           autocomplete="new-password"
+                           required>
+                    <p class="field-error" th:errors="*{password}"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm password</label>
+                    <input type="password"
+                           id="confirmPassword"
+                           th:field="*{confirmPassword}"
+                           autocomplete="new-password"
+                           required>
+                    <p class="field-error" th:errors="*{confirmPassword}"></p>
+                </div>
+
+                <button type="submit" class="auth-submit">
+                    CREATE ACCOUNT &raquo;
+                </button>
+
+            </form>
+
         </section>
-        <section>
-            <div class="register-form">
-                <h3>Register with Email</h3>
-                <form th:action="@{/register}"
-                      th:object="${userForm}"
-                      method="post">
-                    <div>
-                        <label for="name">Name</label>
-                        <input type="text" id="name" th:field="*{name}">
-                        <p th:errors="*{name}"></p>
-                    </div>
 
-                    <div>
-                        <label for="lastName">Last name</label>
-                        <input type="text" id="lastName" th:field="*{lastName}">
-                        <p th:errors="*{lastName}"></p>
-                    </div>
+        <!-- RIGHT: SOCIAL REGISTRATION -->
+        <section class="auth-right">
 
-                    <div>
-                        <label for="email">Email</label>
-                        <input type="email" id="email" th:field="*{email}">
-                        <p th:errors="*{email}"></p>
-                    </div>
+            <h3>Quick registration</h3>
 
-                    <div>
-                        <label for="password">Password</label>
-                        <input type="password" id="password" th:field="*{password}">
-                        <p th:errors="*{password}"></p>
-                    </div>
+            <p>
+                Create your account using an existing external provider.
+            </p>
 
-                    <div>
-                        <label for="confirmPassword">Confirm password</label>
-                        <input type="password" id="confirmPassword" th:field="*{confirmPassword}">
-                        <p th:errors="*{confirmPassword}"></p>
-                    </div>
+            <a class="social-button github-button"
+               th:href="@{/oauth2/authorization/github}">
+                Continue with GitHub
+            </a>
 
-                    <button type="submit" class="primary-button">
-                        Create account
-                    </button>
+            <a class="social-button google-button"
+               th:href="@{/oauth2/authorization/google}">
+                Continue with Google
+            </a>
 
-                </form>
+            <div class="auth-register">
+                <p>Already have an account?</p>
+                <a th:href="@{/login}">Sign in here &raquo;</a>
             </div>
+
         </section>
+
     </div>
+
 </main>
+
 </body>
 </html>
