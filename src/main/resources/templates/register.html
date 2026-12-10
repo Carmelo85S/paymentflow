@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <title th:text="${title}">PaymentFlow</title>
+</head>
+
+<body>
+
+<header>
+    <div class="container header-content">
+        <h1 class="logo">Payment<span>Flow</span></h1>
+
+        <nav>
+            <a th:href="@{/}">Home</a>
+        </nav>
+    </div>a
+</header>
+
+<main>
+
+    <div class="container">
+        <section class="hero">
+            <div>
+                <span class="eyebrow">PAYMENT MANAGEMENT SYSTEM</span>
+
+                <h2>Register</h2>
+
+                <a class="primary-button" href="/oauth2/authorization/github">
+                    Continue with GitHub
+                </a>
+                <a class="primary-button" href="/oauth2/authorization/google">
+                    Continue with Google
+                </a>
+            </div>
+        </section>
+        <section>
+            <div class="register-form">
+                <h3>Register with Email</h3>
+                <form th:action="@{/register}"
+                      th:object="${userForm}"
+                      method="post">
+                    <div>
+                        <label for="name">Name</label>
+                        <input type="text" id="name" th:field="*{name}">
+                        <p th:errors="*{name}"></p>
+                    </div>
+
+                    <div>
+                        <label for="lastName">Last name</label>
+                        <input type="text" id="lastName" th:field="*{lastName}">
+                        <p th:errors="*{lastName}"></p>
+                    </div>
+
+                    <div>
+                        <label for="email">Email</label>
+                        <input type="email" id="email" th:field="*{email}">
+                        <p th:errors="*{email}"></p>
+                    </div>
+
+                    <div>
+                        <label for="password">Password</label>
+                        <input type="password" id="password" th:field="*{password}">
+                        <p th:errors="*{password}"></p>
+                    </div>
+
+                    <div>
+                        <label for="confirmPassword">Confirm password</label>
+                        <input type="password" id="confirmPassword" th:field="*{confirmPassword}">
+                        <p th:errors="*{confirmPassword}"></p>
+                    </div>
+
+                    <button type="submit" class="primary-button">
+                        Create account
+                    </button>
+
+                </form>
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+</html>

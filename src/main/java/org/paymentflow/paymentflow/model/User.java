@@ -34,6 +34,10 @@ public class User {
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
+    @Column(name = "password_hash", length = 255)
+    private String passwordHash;
+
+
     protected User() {}
 
     public User(String name, String lastName, String email, UserRole role, AuthProvider authProvider) {
@@ -110,5 +114,16 @@ public class User {
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
+    }
+
+    public String getPasswordHash() {
+        return passwordHash;
+    }
+
+    public void setPasswordHash(String passwordHash) {
+        if (passwordHash == null || passwordHash.isBlank()) {
+            throw new IllegalArgumentException("Password hash cannot be blank");
+        }
+        this.passwordHash = passwordHash;
     }
 }

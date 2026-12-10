@@ -1,6 +1,5 @@
 package org.paymentflow.paymentflow.controller;
 
-import org.paymentflow.paymentflow.repository.UserRepository;
 import org.paymentflow.paymentflow.service.UserService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;

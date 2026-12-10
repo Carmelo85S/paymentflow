@@ -8,5 +8,4 @@ public enum PaymentRequestStatus {
     PAID,
     EXPIRED,
     CANCELLED
-
 }

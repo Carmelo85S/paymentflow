@@ -1,0 +1,100 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #e9edf2;
+    color: #26364a;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 18px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    background: #17365d;
+    color: white;
+    border-bottom: 5px solid #6ba5d7;
+}
+
+.header-content {
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 27px;
+    letter-spacing: -1px;
+    margin: 0;
+}
+
+.logo span {
+    color: #80c4ff;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: #80c4ff;
+    text-decoration: underline;
+}
+
+.nav-button {
+    background: #dceeff;
+    color: #17365d;
+    padding: 10px 18px;
+    border: 2px outset #ffffff;
+    font-weight: bold;
+}
+
+.nav-button:hover {
+    background: white;
+    color: #17365d;
+}
+
+/* HERO */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 45px;
+    align-items: center;
+    padding: 75px 0;
+}
+
+.eyebrow {
+    color: #2874ad;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h2 {
+    font-size: 38px;
+    line-height: 1.25;
+    color: #17365d;
+    margin: 18px 0;
+}
+
+.loginBtn{
+
+}
