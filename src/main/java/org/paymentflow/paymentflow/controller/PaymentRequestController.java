@@ -1,10 +1,18 @@
 package org.paymentflow.paymentflow.controller;
 
+import jakarta.validation.Valid;
+import org.paymentflow.paymentflow.form.PaymentRequestForm;
+import org.paymentflow.paymentflow.model.User;
 import org.paymentflow.paymentflow.repository.UserRepository;
 import org.paymentflow.paymentflow.service.PaymentRequestService;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import static org.paymentflow.paymentflow.model.UserRole.USER;
@@ -21,8 +29,45 @@ public class PaymentRequestController {
     }
 
     @GetMapping("/new")
-    public String showCreateForm(Model model){
+    public String showCreateForm(Model model) {
         model.addAttribute("users", userRepository.findAllUserByRole(USER));
+        model.addAttribute("paymentRequestForm", new PaymentRequestForm());
+
         return "payment-request-form";
     }
+
+    @PostMapping
+    public String createPaymentrequest(
+            @Valid @ModelAttribute("paymentRequestForm") PaymentRequestForm form,
+            BindingResult bindingResult,
+            Model model,
+            Authentication authentication) {
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("users", userRepository.findAllUserByRole(USER));
+            return "payment-request-form";
+        }
+        //String email = authentication.getName();
+        String email;
+        if(authentication.getPrincipal() instanceof OAuth2User oAuth2User){
+            email = oAuth2User.getAttribute("email");
+        } else{
+            email = authentication.getName();
+        }
+        User admin = userRepository
+                .findByEmail(email)
+                .orElseThrow(() -> new IllegalStateException("Admin user not found"));
+
+        System.out.println("admin: " + admin.getId());
+        paymentRequestService.createPaymentRequest(
+                admin.getId(),
+                form.getReceiverId(),
+                form.getAmount(),
+                form.getDescription(),
+                form.getDueDate()
+        );
+
+        return "redirect:/dashbord";
+    }
+
 }
+
