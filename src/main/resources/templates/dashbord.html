@@ -1,10 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Admin Dashboard</title>
 </head>
 <body>
 <h1>Dashbord admin</h1>
+
+    <tbody>
+
+    <p th:text="${size}">"${size}"</p>
+
+    <p th:text="${pending}">"${pending}"</p>
+    </tbody>
+    <a th:text="@{/payment-request/new}" class="btn">
+        Create new Payment request
+    </a>
 </body>
 </html>
