@@ -10,6 +10,9 @@ import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -22,6 +25,7 @@ import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.client.RestClient;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -51,6 +55,7 @@ public class SecurityConfig {
 
         http
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/user/admin/**").hasRole("ADMIN") //Temporary
                         .requestMatchers(
                                 "/",
                                 "/login",
@@ -88,7 +93,6 @@ public class SecurityConfig {
                                 }
 
 
-
                                 if (email == null) {
                                     OAuth2AuthorizedClient client = authorizedClientService.loadAuthorizedClient(
                                             provider, authToken.getName());
@@ -122,22 +126,39 @@ public class SecurityConfig {
                                 throw new IllegalStateException(" Not possible to retrieve email");
                             }
                             User user = userRepository.findByEmail(email).orElse(null);
-
-                            provider = authToken.getAuthorizedClientRegistrationId().toUpperCase(); // "google" o "github"
+                            provider = authToken.getAuthorizedClientRegistrationId().toUpperCase();
 
                             if (user == null) {
-                                userRepository.save(new User(name, lastName, email, UserRole.USER, AuthProvider.valueOf(provider)));
+                                user = userRepository.save(new User(name, lastName, email, UserRole.USER, AuthProvider.valueOf(provider)));
                             } else {
                                 user.setName(name);
                                 user.setLastName(lastName);
                                 user.setEmail(email);
                                 user.setAuthProvider(AuthProvider.valueOf(provider));
-                                userRepository.save(user);
+                                user = userRepository.save(user);
                             }
-                            response.sendRedirect("/logged");
+
+                            // --- NUOVA PARTE: Inietta il ruolo del DB in Spring Security ---
+                            List<GrantedAuthority> updatedAuthorities = new ArrayList<>(authToken.getAuthorities());
+                            updatedAuthorities.add(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()));
+
+                            OAuth2AuthenticationToken newAuth = new OAuth2AuthenticationToken(
+                                    authToken.getPrincipal(),
+                                    updatedAuthorities,
+                                    authToken.getAuthorizedClientRegistrationId()
+                            );
+                            SecurityContextHolder.getContext().setAuthentication(newAuth);
+
+                            // Sostituisci il vecchio response.sendRedirect("/user"); con questo:
+                            if (user.getRole() == UserRole.ADMIN) {
+                                response.sendRedirect("/dashbord");
+                            } else {
+                                response.sendRedirect("/user");
+                            }
                         })
                         .permitAll()
                 )
+
                 .authenticationProvider(authenticationProvider)
                 .formLogin(form -> form
                         .loginPage("/login")
