@@ -5,67 +5,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="stylesheet" th:href="@{/css/styles.css}">
-
-    <title th:text="${title}">PaymentFlow - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title th:text="${title}">PaymentFlow</title>
 </head>
 
-<body class="auth-body">
+<body class="m-0 min-h-screen bg-[#e9edf2] font-[Verdana,Arial,sans-serif] text-[#26364a]">
 
-<header>
-    <div class="container header-content">
-        <h1 class="logo">Payment<span>Flow</span></h1>
+<header class="border-b-[5px] border-[#6ba5d7] bg-[#17365d] text-white">
+    <div class="mx-auto flex min-h-[85px] w-[90%] max-w-[1100px] items-center justify-between">
+
+        <h1 class="text-[27px] font-bold">
+            Payment<span class="text-[#80c4ff]">Flow</span>
+        </h1>
 
         <nav>
-            <a th:href="@{/}">Home</a>
+            <a th:href="@{/}"
+               class="text-[13px] text-white no-underline hover:text-[#80c4ff]">
+                Home
+            </a>
         </nav>
+
     </div>
 </header>
 
+<main class="flex min-h-[calc(100vh-85px)] items-center justify-center px-5 py-10">
 
-<main class="auth-main">
-
-    <div class="auth-card">
+    <div class="grid w-[90%] max-w-[760px] grid-cols-1 border border-[#b8c7d6] border-t-[5px] border-t-[#4388bd] bg-white shadow-[4px_4px_0_#cbd5df] md:grid-cols-[1.1fr_0.9fr]">
 
         <!-- LEFT: EMAIL LOGIN -->
-        <section class="auth-left">
+        <section class="p-[25px] md:border-r md:border-[#d4dee8] md:p-[30px]">
 
-            <span class="eyebrow">PAYMENT MANAGEMENT SYSTEM</span>
+            <span class="mb-[10px] inline-block text-[11px] font-bold tracking-[2px] text-[#2874ad]">
+                PAYMENT MANAGEMENT SYSTEM
+            </span>
 
-            <h2>Welcome back</h2>
+            <h2 class="my-[18px] text-[26px] font-bold text-[#17365d]">
+                Welcome back
+            </h2>
 
-            <p class="auth-description">
+            <p class="mb-6 text-[13px] leading-[1.7] text-[#718096]">
                 Sign in to access your PaymentFlow account.
             </p>
 
-            <form th:action="@{/login}" method="post" class="auth-form">
+            <form th:action="@{/login}" method="post" class="flex flex-col gap-4">
 
-                <div class="form-group">
-                    <label for="email">Email address</label>
+                <div class="flex flex-col gap-[7px]">
+                    <label for="email" class="text-[12px] font-bold text-[#244e76]">
+                        Email address
+                    </label>
+
                     <input type="email"
                            id="email"
                            name="email"
                            placeholder="name@example.com"
                            autocomplete="email"
-                           required>
+                           required
+                           class="w-full border border-[#b8c7d6] bg-[#f8fafc] px-[11px] py-[11px] text-[13px] text-[#26364a] outline-none focus:border-[#4388bd] focus:outline-2 focus:outline-[#80b8e3]">
                 </div>
 
-                <div class="form-group">
-                    <label for="password">Password</label>
+                <div class="flex flex-col gap-[7px]">
+                    <label for="password" class="text-[12px] font-bold text-[#244e76]">
+                        Password
+                    </label>
+
                     <input type="password"
                            id="password"
                            name="password"
                            placeholder="Enter your password"
                            autocomplete="current-password"
-                           required>
+                           required
+                           class="w-full border border-[#b8c7d6] bg-[#f8fafc] px-[11px] py-[11px] text-[13px] text-[#26364a] outline-none focus:border-[#4388bd] focus:outline-2 focus:outline-[#80b8e3]">
                 </div>
 
-                <p class="error-message" th:if="${param.error}">
+                <p th:if="${param.error}"
+                   class="m-0 border-l-[3px] border-[#c53030] bg-[#fff1f0] p-[10px] text-[12px] text-[#c53030]">
                     Invalid email or password.
                 </p>
 
-                <button type="submit" class="auth-submit">
+                <button type="submit"
+                        class="mt-[5px] cursor-pointer border-2 border-outset border-[#8ebce0] bg-[#246da5] px-3 py-3 text-[12px] font-bold text-white hover:bg-[#17365d]">
                     LOGIN &raquo;
                 </button>
 
@@ -74,27 +92,37 @@
         </section>
 
         <!-- RIGHT: SOCIAL LOGIN -->
-        <section class="auth-right">
+        <section class="flex flex-col justify-center bg-[#f5f8fb] p-[25px] md:p-[30px]">
 
-            <h3>Alternative login</h3>
+            <h3 class="mb-3 text-[18px] font-bold text-[#17365d]">
+                Alternative login
+            </h3>
 
-            <p>
+            <p class="mb-5 text-[13px] leading-[1.7] text-[#718096]">
                 You can also access your account using an external provider.
             </p>
 
-            <a class="social-button github-button"
-               th:href="@{/oauth2/authorization/github}">
+            <a th:href="@{/oauth2/authorization/github}"
+               class="mb-3 block border border-[#b8c7d6] bg-[#17365d] px-3 py-3 text-center text-[12px] font-bold text-white no-underline hover:bg-[#244e76]">
                 Continue with GitHub
             </a>
 
-            <a class="social-button google-button"
-               th:href="@{/oauth2/authorization/google}">
+            <a th:href="@{/oauth2/authorization/google}"
+               class="mb-3 block border border-[#b8c7d6] bg-white px-3 py-3 text-center text-[12px] font-bold text-[#26364a] no-underline hover:bg-[#e9edf2]">
                 Continue with Google
             </a>
 
-            <div class="auth-register">
-                <p>Don't have an account?</p>
-                <a th:href="@{/register}">Create an account &raquo;</a>
+            <div class="mt-[22px] border-t border-[#ccd6e0] pt-[18px]">
+
+                <p class="mb-2 text-[12px] text-[#718096]">
+                    Don't have an account?
+                </p>
+
+                <a th:href="@{/register}"
+                   class="text-[13px] font-bold text-[#246da5] no-underline hover:text-[#17365d] hover:underline">
+                    Create an account &raquo;
+                </a>
+
             </div>
 
         </section>
@@ -102,7 +130,6 @@
     </div>
 
 </main>
-
 
 </body>
 </html>

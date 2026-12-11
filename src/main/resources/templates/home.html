@@ -4,110 +4,187 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" th:href="@{/css/styles.css}">
+  <script src="https://cdn.tailwindcss.com"></script>
   <title th:text="${title}">PaymentFlow</title>
 </head>
 
-<body>
+<body class="m-0 min-h-screen box-border bg-[#e9edf2] font-[Verdana,Arial,sans-serif] text-[18px] text-[#26364a]">
 
-<header>
-  <div class="container header-content">
-    <h1 class="logo">Payment<span>Flow</span></h1>
+<header class="border-b-[5px] border-[#6ba5d7] bg-[#17365d] text-white">
+  <div class="mx-auto flex min-h-[85px] w-[90%] max-w-[1100px] flex-col items-center justify-between gap-5 py-5 md:flex-row">
 
-    <nav>
-      <a th:href="@{/}">Home</a>
-      <a href="#features">Features</a>
-      <a th:href="@{/login}" class="nav-button">Login</a>
-      <a th:href="@{/register}" class="nav-button">Register</a>
+    <h1 class="text-[27px] font-bold text-white">
+      Payment<span class="text-[#80c4ff]">Flow</span>
+    </h1>
 
+    <nav class="flex flex-wrap items-center justify-center gap-[14px] md:gap-[25px]">
+      <a th:href="@{/}" class="text-[13px] text-white no-underline hover:text-[#80c4ff]">
+        Home
+      </a>
+
+      <a href="#features" class="text-[13px] text-white no-underline hover:text-[#80c4ff]">
+        Features
+      </a>
+
+      <a th:href="@{/login}"
+         class="border-2 border-outset border-white bg-[#dceeff] px-[18px] py-[10px] text-[13px] font-bold text-[#17365d] no-underline hover:bg-white">
+        Login
+      </a>
+
+      <a th:href="@{/register}"
+         class="border-2 border-outset border-white bg-[#dceeff] px-[18px] py-[10px] text-[13px] font-bold text-[#17365d] no-underline hover:bg-white">
+        Register
+      </a>
     </nav>
+
   </div>
 </header>
 
 <main>
 
-  <div class="container">
-    <section class="hero">
+  <!-- HERO SECTION -->
+  <section class="mx-auto w-[90%] max-w-[1100px] py-[45px] md:py-[75px]">
 
+    <div class="grid items-center gap-[45px] lg:grid-cols-[1.1fr_0.9fr]">
+
+      <!-- Hero content -->
       <div>
-        <span class="eyebrow">PAYMENT MANAGEMENT SYSTEM</span>
 
-        <h2>Manage payments. Keep everything under control.</h2>
+                <span class="mb-[10px] inline-block text-[11px] font-bold tracking-[2px] text-[#2874ad]">
+                    PAYMENT MANAGEMENT SYSTEM
+                </span>
 
-        <p th:text="${description}">
+        <h2 class="my-[18px] max-w-xl text-[30px] font-bold leading-[1.25] text-[#17365d] md:text-[38px]">
+          Manage payments.
+          <span class="text-[#246da5]">Keep everything under control.</span>
+        </h2>
+
+        <p class="max-w-lg text-[15px] leading-[1.9] text-[#617185]"
+           th:text="${description}">
           A centralized platform to manage payment requests,
           track transactions and monitor payment activity.
         </p>
 
-        <a th:href="@{/login}" class="primary-button">
-          ACCESS YOUR ACCOUNT &raquo;
-        </a>
-      </div>
-
-      <div class="dashboard">
-        <div class="dashboard-header">
-          <strong>Payment Overview</strong>
-          <span>DEMO</span>
+        <div class="mt-5">
+          <a th:href="@{/login}"
+             class="inline-block border-2 border-outset border-[#8ebce0] bg-[#246da5] px-[25px] py-[13px] text-[13px] font-bold text-white no-underline hover:bg-[#17365d]">
+            ACCESS YOUR ACCOUNT
+          </a>
         </div>
 
-        <div class="dashboard-body">
+      </div>
 
-          <div class="balance">
-            <small>Total transactions</small>
-            <strong>248</strong>
+      <!-- Dashboard preview -->
+      <div class="border border-[#b8c7d6] bg-white shadow-[5px_5px_0_#cbd5df]">
+
+        <div class="flex items-center justify-between bg-[#17365d] px-5 py-[15px] text-white">
+          <strong class="text-[15px] font-bold">
+            Payment Overview
+          </strong>
+
+          <span class="text-[11px] font-bold tracking-wider text-[#80c4ff]">
+                        DEMO
+                    </span>
+        </div>
+
+        <div class="p-[22px]">
+
+          <div class="mb-5 border border-[#d3e2ef] bg-[#eef5fb] p-5">
+            <small class="text-[13px] text-[#64788d]">
+              Total transactions
+            </small>
+
+            <strong class="mt-2 block text-[30px] font-bold text-[#17365d]">
+              248
+            </strong>
           </div>
 
-          <div class="transaction">
+          <div class="flex items-center justify-between border-b border-[#e5eaf0] py-[14px] text-[12px]">
             <span>Payment #1024</span>
-            <span class="status completed">COMPLETED</span>
+            <span class="font-bold text-[#25804c]">COMPLETED</span>
           </div>
 
-          <div class="transaction">
+          <div class="flex items-center justify-between border-b border-[#e5eaf0] py-[14px] text-[12px]">
             <span>Payment #1025</span>
-            <span class="status pending">PENDING</span>
+            <span class="font-bold text-[#b47b16]">PENDING</span>
           </div>
 
-          <div class="transaction">
+          <div class="flex items-center justify-between py-[14px] text-[12px]">
             <span>Payment #1026</span>
-            <span class="status completed">COMPLETED</span>
+            <span class="font-bold text-[#25804c]">COMPLETED</span>
           </div>
 
         </div>
       </div>
 
-    </section>
-  </div>
+    </div>
+  </section>
 
-  <section class="features-section" id="features">
-    <div class="container">
+  <!-- FEATURES SECTION -->
+  <section id="features" class="border-y border-[#ccd6e0] bg-white py-[60px]">
 
-      <div class="section-title">
-        <span class="eyebrow">WHAT YOU CAN DO</span>
-        <h2>Everything in one place</h2>
-        <p>Tools designed to simplify payment management.</p>
+    <div class="mx-auto w-[90%] max-w-[1100px]">
+
+      <div class="mb-[35px] text-center">
+
+                <span class="text-[11px] font-bold tracking-[2px] text-[#2874ad]">
+                    WHAT YOU CAN DO
+                </span>
+
+        <h2 class="mt-3 text-[26px] font-bold text-[#17365d]">
+          Everything in one place
+        </h2>
+
+        <p class="mt-3 text-[13px] text-[#718096]">
+          Tools designed to simplify payment management.
+        </p>
+
       </div>
 
-      <div class="feature-grid">
+      <div class="grid grid-cols-1 gap-[15px] sm:grid-cols-2 lg:grid-cols-4">
 
-        <article class="feature-card"
-                 th:each="feature : ${features}">
-          <h3 th:text="${feature}">Payment management</h3>
-          <p>
+        <article th:each="feature : ${features}"
+                 class="border border-[#d4dee8] border-t-4 border-t-[#4388bd] bg-[#f5f8fb] px-4 py-[22px]">
+
+          <div class="mb-4 text-[20px] font-bold text-[#4388bd]">
+            ✓
+          </div>
+
+          <h3 class="text-[14px] font-bold leading-[1.5] text-[#244e76]"
+              th:text="${feature}">
+            Payment management
+          </h3>
+
+          <p class="mt-3 text-[12px] leading-[1.7] text-[#718096]">
             Manage your payment activities through
             a simple and centralized interface.
           </p>
+
         </article>
 
       </div>
+
     </div>
   </section>
 
 </main>
 
-<footer>
-  <p><strong>PaymentFlow</strong> &copy; 2026</p>
-  <p>Secure. Simple. Reliable.</p>
-  <p>Educational demonstration project. No real payments are processed.</p>
+<!-- FOOTER -->
+<footer class="mt-[50px] bg-[#17365d] px-[15px] py-[30px] text-center text-[12px] leading-[1.8] text-[#cbd9e7]">
+
+  <p>
+    <strong class="text-white">Payment<span class="text-[#80c4ff]">Flow</span></strong>
+    &copy; 2026
+  </p>
+
+  <p class="mt-2">
+    Secure. Simple. Reliable.
+  </p>
+
+  <p class="mt-3 text-[#aebfd0]">
+    Educational demonstration project. No real payments are processed.
+  </p>
+
 </footer>
 
 </body>
