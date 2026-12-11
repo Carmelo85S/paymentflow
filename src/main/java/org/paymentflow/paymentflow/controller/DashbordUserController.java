@@ -8,8 +8,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
-@RequestMapping("/logged")
-public class LoggedController {
+@RequestMapping("/user")
+public class DashbordUserController {
 
     @GetMapping
     public String loggedPage(@AuthenticationPrincipal OAuth2User user, Model model) {
@@ -21,6 +21,7 @@ public class LoggedController {
         } else {
             model.addAttribute("isLogged", false);
         }
-        return "logged";
+        return "user";
     }
+
 }
