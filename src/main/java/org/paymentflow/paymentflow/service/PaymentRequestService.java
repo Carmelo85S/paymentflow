@@ -15,11 +15,11 @@ import java.util.List;
 @Service
 public class PaymentRequestService {
     private final PaymentRequestRepository paymentRequestRepository;
-    private final UserRepository userRepository;
+    private final UserService userService;
 
-    public PaymentRequestService(PaymentRequestRepository paymentRequestRepository, UserRepository userRepository) {
+    public PaymentRequestService(PaymentRequestRepository paymentRequestRepository,UserService userService) {
         this.paymentRequestRepository = paymentRequestRepository;
-        this.userRepository = userRepository;
+        this.userService = userService;
     }
 
     @Transactional
@@ -30,11 +30,11 @@ public class PaymentRequestService {
             String description,
             LocalDateTime dueDate) {
 
-        User admin = userRepository.findById(adminId)
+        User admin = userService.findById(adminId)
                 .orElseThrow(() ->
                         new IllegalArgumentException(" Admin not found"));
 
-        User receiver = userRepository.findById(receiverId)
+        User receiver = userService.findById(receiverId)
                 .orElseThrow(() ->
                         new IllegalArgumentException(" Receiver not found"));
 
@@ -62,7 +62,7 @@ public class PaymentRequestService {
     }
 
     @Transactional(readOnly = true)
-    public List<PaymentRequest> getAllaPaymentsRequest(){
+    public List<PaymentRequest> getAllPaymentsRequest(){
         return paymentRequestRepository.findAll();
     }
 
