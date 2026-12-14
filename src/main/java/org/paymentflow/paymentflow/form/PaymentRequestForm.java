@@ -27,15 +27,16 @@ public class PaymentRequestForm {
 
     public PaymentRequestForm(){}
 
-    public static PaymentRequestForm from (PaymentRequest pr){
+    public static PaymentRequestForm from(PaymentRequest pr) {
         PaymentRequestForm form = new PaymentRequestForm();
-        form.getDescription();
-        form.getAmount();
-        form.getReceiverId();
-        form.getDueDate();
+
+        form.setDescription(pr.getDescription());
+        form.setAmount(pr.getAmount());
+        form.setReceiverId(pr.getReceiver().getId());
+        form.setDueDate(pr.getDueDate());
+
         return form;
     }
-
     public void setReceiverId(Long receiverId) {this.receiverId = receiverId;}
     public void setAmount(BigDecimal amount) {this.amount = amount;}
     public void setDescription(String description) {this.description = description;}

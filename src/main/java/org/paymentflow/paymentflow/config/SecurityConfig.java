@@ -66,6 +66,8 @@ public class SecurityConfig {
                                 "/api/payment-request/**"
                         ).permitAll()
                         .anyRequest().authenticated()
+                ).csrf(csrf -> csrf
+                        .ignoringRequestMatchers("/api/**")
                 )
                 .oauth2Login(oauth -> oauth
                         .loginPage("/login")

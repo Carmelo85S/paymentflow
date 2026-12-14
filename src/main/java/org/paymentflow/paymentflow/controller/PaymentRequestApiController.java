@@ -1,13 +1,14 @@
 package org.paymentflow.paymentflow.controller;
 
+import jakarta.validation.Valid;
+import org.paymentflow.paymentflow.dto.PaymentRequestRq;
 import org.paymentflow.paymentflow.dto.PaymentRequestRs;
-import org.paymentflow.paymentflow.model.PaymentRequest;
 import org.paymentflow.paymentflow.service.PaymentRequestService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
+import java.net.URI;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
@@ -29,5 +30,27 @@ public class PaymentRequestApiController {
         return paymentRequestService.getPaymentRequestById(id).map(PaymentRequestRs::from).orElseThrow(() -> new IllegalArgumentException("Exept"));
     }
 
+    @PostMapping
+    public ResponseEntity <PaymentRequestRs> create(
+            @Valid @RequestBody PaymentRequestRq rq){
+        PaymentRequestRs saved = PaymentRequestRs.from(
+                paymentRequestService.createPaymentRequest(
+                        40L,
+                        rq.receiverId(),
+                        rq.amount(),
+                        rq.description(),
+                        LocalDateTime.now().plusDays(12))
+        );
+        return ResponseEntity.created(
+                URI.create("/api/payment-request/" + saved.id())
+        ).body(saved);
+    }
+
+    @PutMapping("/{id}")
+    public PaymentRequestRs update(
+            @Valid @PathVariable Long id, @RequestBody PaymentRequestRq rq){
+        return paymentRequestService.updatePaymentRequest(id, rq).map(PaymentRequestRs::from)
+                .orElseThrow(() -> new IllegalArgumentException("Exception"));
+    }
 
 }
