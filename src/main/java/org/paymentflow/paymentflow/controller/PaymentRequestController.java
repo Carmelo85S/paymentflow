@@ -2,7 +2,9 @@ package org.paymentflow.paymentflow.controller;
 
 import jakarta.validation.Valid;
 import org.paymentflow.paymentflow.form.PaymentRequestForm;
+import org.paymentflow.paymentflow.model.PaymentRequest;
 import org.paymentflow.paymentflow.model.User;
+import org.paymentflow.paymentflow.repository.PaymentRequestRepository;
 import org.paymentflow.paymentflow.repository.UserRepository;
 import org.paymentflow.paymentflow.service.PaymentRequestService;
 import org.springframework.security.core.Authentication;
@@ -26,6 +28,7 @@ public class PaymentRequestController {
     public PaymentRequestController(PaymentRequestService paymentRequestService, UserRepository userRepository) {
         this.paymentRequestService = paymentRequestService;
         this.userRepository = userRepository;
+
     }
 
     @GetMapping("/new")
@@ -37,7 +40,7 @@ public class PaymentRequestController {
     }
 
     @PostMapping
-    public String createPaymentrequest(
+    public String createPaymentRequest(
             @Valid @ModelAttribute("paymentRequestForm") PaymentRequestForm form,
             BindingResult bindingResult,
             Model model,
@@ -46,7 +49,6 @@ public class PaymentRequestController {
             model.addAttribute("users", userRepository.findAllUserByRole(USER));
             return "payment-request-form";
         }
-        //String email = authentication.getName();
         String email;
         if(authentication.getPrincipal() instanceof OAuth2User oAuth2User){
             email = oAuth2User.getAttribute("email");
@@ -57,7 +59,7 @@ public class PaymentRequestController {
                 .findByEmail(email)
                 .orElseThrow(() -> new IllegalStateException("Admin user not found"));
 
-        System.out.println("admin: " + admin.getId());
+
         paymentRequestService.createPaymentRequest(
                 admin.getId(),
                 form.getReceiverId(),

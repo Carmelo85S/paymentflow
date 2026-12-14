@@ -1,5 +1,6 @@
 package org.paymentflow.paymentflow.service;
 
+import java.util.Optional;
 import org.springframework.transaction.annotation.Transactional;
 import org.paymentflow.paymentflow.model.PaymentRequest;
 import org.paymentflow.paymentflow.model.User;
@@ -67,10 +68,8 @@ public class PaymentRequestService {
     }
 
     @Transactional(readOnly = true)
-    public PaymentRequest getPaymentRequestById(Long id){
-        return paymentRequestRepository.findById(id)
-                .orElseThrow(() ->
-                        new IllegalArgumentException(" Payment request not found"));
+    public Optional<PaymentRequest> getPaymentRequestById(Long id){
+        return paymentRequestRepository.findById(id);
     }
 
 }

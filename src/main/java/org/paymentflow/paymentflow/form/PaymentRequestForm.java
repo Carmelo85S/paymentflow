@@ -1,6 +1,7 @@
 package org.paymentflow.paymentflow.form;
 
 import jakarta.validation.constraints.*;
+import org.paymentflow.paymentflow.model.PaymentRequest;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.math.BigDecimal;
@@ -25,6 +26,15 @@ public class PaymentRequestForm {
     private LocalDateTime dueDate;
 
     public PaymentRequestForm(){}
+
+    public static PaymentRequestForm from (PaymentRequest pr){
+        PaymentRequestForm form = new PaymentRequestForm();
+        form.getDescription();
+        form.getAmount();
+        form.getReceiverId();
+        form.getDueDate();
+        return form;
+    }
 
     public void setReceiverId(Long receiverId) {this.receiverId = receiverId;}
     public void setAmount(BigDecimal amount) {this.amount = amount;}
