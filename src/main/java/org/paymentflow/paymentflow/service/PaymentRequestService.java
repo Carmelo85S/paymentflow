@@ -72,6 +72,13 @@ public class PaymentRequestService {
         });
     }
 
+    @Transactional
+    public boolean delete(Long id){
+        return paymentRequestRepository.findById(id).map(pr -> {
+            paymentRequestRepository.delete(pr);
+            return true;
+        }).orElse(false);
+    }
 
     @Transactional(readOnly = true)
     public List<PaymentRequest> getAllPaymentsRequest() {

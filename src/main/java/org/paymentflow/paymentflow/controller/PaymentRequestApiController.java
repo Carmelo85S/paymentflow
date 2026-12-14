@@ -21,18 +21,18 @@ public class PaymentRequestApiController {
     }
 
     @GetMapping()
-    public List<PaymentRequestRs> getAllPaymentRequest(){
+    public List<PaymentRequestRs> getAllPaymentRequest() {
         return paymentRequestService.getAllPaymentsRequest().stream().map(PaymentRequestRs::from).toList();
     }
 
     @GetMapping("/{id}")
-    public PaymentRequestRs getPaymentRequestById(@PathVariable Long id){
+    public PaymentRequestRs getPaymentRequestById(@PathVariable Long id) {
         return paymentRequestService.getPaymentRequestById(id).map(PaymentRequestRs::from).orElseThrow(() -> new IllegalArgumentException("Exept"));
     }
 
     @PostMapping
-    public ResponseEntity <PaymentRequestRs> create(
-            @Valid @RequestBody PaymentRequestRq rq){
+    public ResponseEntity<PaymentRequestRs> create(
+            @Valid @RequestBody PaymentRequestRq rq) {
         PaymentRequestRs saved = PaymentRequestRs.from(
                 paymentRequestService.createPaymentRequest(
                         40L,
@@ -48,9 +48,15 @@ public class PaymentRequestApiController {
 
     @PutMapping("/{id}")
     public PaymentRequestRs update(
-            @Valid @PathVariable Long id, @RequestBody PaymentRequestRq rq){
+            @Valid @PathVariable Long id, @RequestBody PaymentRequestRq rq) {
         return paymentRequestService.updatePaymentRequest(id, rq).map(PaymentRequestRs::from)
                 .orElseThrow(() -> new IllegalArgumentException("Exception"));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        if (!paymentRequestService.delete(id)) throw new IllegalArgumentException("Exception");
+        return ResponseEntity.noContent().build();
     }
 
 }
