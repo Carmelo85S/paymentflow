@@ -30,6 +30,6 @@ public class DashbordAdminController {
         model.addAttribute("users", users);
         model.addAttribute("size", size);
         model.addAttribute("pending", pending);
-        return "dashbord";
+        return "dashboard";
     }
 }
