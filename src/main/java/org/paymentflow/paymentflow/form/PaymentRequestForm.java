@@ -47,5 +47,4 @@ public class PaymentRequestForm {
     public String getDescription() {return description;}
     public LocalDateTime getDueDate() {return dueDate;}
 
-
 }

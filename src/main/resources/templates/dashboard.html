@@ -11,12 +11,50 @@
 
     <tbody>
 
-    <p th:text="${size}">"${size}"</p>
+    <p th:text="${usersCount}">"${usersCount}"</p>
 
     <p th:text="${pending}">"${pending}"</p>
+
+    <p th:text="${sum}">"${sum}"</p>
     </tbody>
     <a th:href="@{/payment-request/new}" class="btn">
         Create new Payment request
     </a>
+    <div class="flex-col">
+
+            <article th:each="paymentRequest : ${paymentRequests}"
+                     class="bg-white p-5 rounded-lg shadow">
+
+                <h3 class="text-lg font-semibold text-slate-800"
+                    th:text="${paymentRequest.receiver.name + ' ' + paymentRequest.receiver.lastName}">
+                    Receiver:
+                </h3>
+
+                <p class="text-slate-600 mt-2">
+                    Status:
+                    <span th:text="${paymentRequest.status}">PENDING</span>
+                </p>
+
+
+                <p class="text-slate-600">
+                    Description:
+                    <span th:text="${paymentRequest.description}">
+                    Description
+                </span>
+                </p>
+
+                <p class="text-slate-600">
+                    Amount:
+                    <span th:text="${paymentRequest.amount}">0.00</span>
+                </p>
+
+                <p class="text-slate-600">
+                    Due date:
+                    <span th:text="${paymentRequest.dueDate}">Date</span>
+                </p>
+
+            </article>
+        </div>
+    </div>
 </body>
 </html>

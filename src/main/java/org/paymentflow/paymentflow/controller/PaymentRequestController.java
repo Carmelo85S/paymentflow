@@ -68,7 +68,7 @@ public class PaymentRequestController {
                 form.getDueDate()
         );
 
-        return "redirect:/dashbord";
+        return "redirect:/dashboard";
     }
 
 }
