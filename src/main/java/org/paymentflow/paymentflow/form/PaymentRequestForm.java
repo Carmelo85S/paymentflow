@@ -5,7 +5,7 @@ import org.paymentflow.paymentflow.model.PaymentRequest;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 public class PaymentRequestForm {
     @NotNull(message="Select a recipient")
@@ -22,8 +22,8 @@ public class PaymentRequestForm {
 
     @NotNull(message = "Due date is required")
     @Future(message = "Due date must be in the future")
-    @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm")
-    private LocalDateTime dueDate;
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    private LocalDate dueDate;
 
     public PaymentRequestForm(){}
 
@@ -40,11 +40,11 @@ public class PaymentRequestForm {
     public void setReceiverId(Long receiverId) {this.receiverId = receiverId;}
     public void setAmount(BigDecimal amount) {this.amount = amount;}
     public void setDescription(String description) {this.description = description;}
-    public void setDueDate(LocalDateTime dueDate) {this.dueDate = dueDate;}
+    public void setDueDate(LocalDate dueDate) {this.dueDate = dueDate;}
 
     public Long getReceiverId() {return receiverId;}
     public BigDecimal getAmount() {return amount;}
     public String getDescription() {return description;}
-    public LocalDateTime getDueDate() {return dueDate;}
+    public LocalDate getDueDate() {return dueDate;}
 
 }

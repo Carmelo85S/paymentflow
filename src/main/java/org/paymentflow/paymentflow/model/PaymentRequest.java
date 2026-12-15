@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -32,7 +33,7 @@ public class PaymentRequest {
     private PaymentRequestStatus status;
 
     @Column(name = "due_date", nullable = false)
-    private LocalDateTime dueDate;
+    private LocalDate dueDate;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
@@ -41,7 +42,7 @@ public class PaymentRequest {
     protected PaymentRequest() {
     }
 
-    public PaymentRequest(User createdBy, User receiver, BigDecimal amount, String description, LocalDateTime dueDate) {
+    public PaymentRequest(User createdBy, User receiver, BigDecimal amount, String description, LocalDate dueDate) {
         if(createdBy == null){
             throw new IllegalArgumentException(" Created by can not be null");
         }
@@ -125,7 +126,7 @@ public class PaymentRequest {
             throw new IllegalStateException(" Only pending request can expire.");
         }
 
-        if(LocalDateTime.now().isBefore(dueDate)){
+        if(LocalDate.now().isBefore(dueDate)){
             throw new IllegalStateException(" Payment request has not reached its due date");
         }
 
@@ -143,16 +144,16 @@ public class PaymentRequest {
         this.status = PaymentRequestStatus.CANCELLED;
     }
 
-    public LocalDateTime getDueDate() {
+    public LocalDate getDueDate() {
         return dueDate;
     }
 
-    public void setDueDate(LocalDateTime dueDate) {
+    public void setDueDate(LocalDate dueDate) {
         if(dueDate == null){
             throw new IllegalArgumentException(" Due date can not be null");
         }
 
-        if(!dueDate.isAfter(LocalDateTime.now())){
+        if(!dueDate.isAfter(LocalDate.now())){
             throw new IllegalArgumentException(
                     " Due date must be in the future."
             );

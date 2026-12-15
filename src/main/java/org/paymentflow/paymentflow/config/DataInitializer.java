@@ -11,6 +11,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -43,10 +44,10 @@ public class DataInitializer {
             ));
 
             if(paymentRequestRepository.count() == 0){
-                PaymentRequest request1 = new PaymentRequest(admin, gianni, new BigDecimal(430.00), "Test payment1", LocalDateTime.now().plusDays(7));
-                PaymentRequest request2 = new PaymentRequest(admin1, alexander, new BigDecimal(30.00), "Test paymen2", LocalDateTime.now().plusDays(7));
-                PaymentRequest request3 = new PaymentRequest(admin, isabella, new BigDecimal(40.00), "Test payment3", LocalDateTime.now().plusDays(7));
-                PaymentRequest request4 = new PaymentRequest(admin, anna, new BigDecimal(260.00), "Test payment4", LocalDateTime.now().plusDays(7));
+                PaymentRequest request1 = new PaymentRequest(admin, gianni, new BigDecimal(430.00), "Test payment1", LocalDate.now().plusDays(7));
+                PaymentRequest request2 = new PaymentRequest(admin1, alexander, new BigDecimal(30.00), "Test paymen2", LocalDate.now().plusDays(7));
+                PaymentRequest request3 = new PaymentRequest(admin, isabella, new BigDecimal(40.00), "Test payment3", LocalDate.now().plusDays(7));
+                PaymentRequest request4 = new PaymentRequest(admin, anna, new BigDecimal(260.00), "Test payment4", LocalDate.now().plusDays(7));
 
                 paymentRequestRepository.saveAll(List.of(request1, request2, request3, request4));
             }

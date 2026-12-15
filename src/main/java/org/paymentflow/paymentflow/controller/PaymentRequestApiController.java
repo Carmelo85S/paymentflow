@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -39,7 +40,7 @@ public class PaymentRequestApiController {
                         rq.receiverId(),
                         rq.amount(),
                         rq.description(),
-                        LocalDateTime.now().plusDays(12))
+                        LocalDate.now().plusDays(12))
         );
         return ResponseEntity.created(
                 URI.create("/api/payment-request/" + saved.id())

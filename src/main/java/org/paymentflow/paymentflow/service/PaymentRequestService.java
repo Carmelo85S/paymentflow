@@ -1,5 +1,6 @@
 package org.paymentflow.paymentflow.service;
 
+import java.time.LocalDate;
 import java.util.Optional;
 
 import org.paymentflow.paymentflow.dto.PaymentRequestRq;
@@ -12,7 +13,6 @@ import org.paymentflow.paymentflow.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -31,7 +31,7 @@ public class PaymentRequestService {
             Long receiverId,
             BigDecimal amount,
             String description,
-            LocalDateTime dueDate) {
+            LocalDate dueDate) {
 
         User admin = userService.findById(adminId)
                 .orElseThrow(() ->
