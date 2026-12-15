@@ -62,9 +62,12 @@ public class SecurityConfig {
                                 "/register",
                                 "/css/**",
                                 "/favicon.ico",
-                                "/error"
+                                "/error",
+                                "/api/payment-request/**"
                         ).permitAll()
                         .anyRequest().authenticated()
+                ).csrf(csrf -> csrf
+                        .ignoringRequestMatchers("/api/**")
                 )
                 .oauth2Login(oauth -> oauth
                         .loginPage("/login")
@@ -138,7 +141,6 @@ public class SecurityConfig {
                                 user = userRepository.save(user);
                             }
 
-                            // --- NUOVA PARTE: Inietta il ruolo del DB in Spring Security ---
                             List<GrantedAuthority> updatedAuthorities = new ArrayList<>(authToken.getAuthorities());
                             updatedAuthorities.add(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()));
 
@@ -149,7 +151,6 @@ public class SecurityConfig {
                             );
                             SecurityContextHolder.getContext().setAuthentication(newAuth);
 
-                            // Sostituisci il vecchio response.sendRedirect("/user"); con questo:
                             if (user.getRole() == UserRole.ADMIN) {
                                 response.sendRedirect("/dashbord");
                             } else {
