@@ -6,6 +6,7 @@ import org.paymentflow.paymentflow.model.User;
 import org.paymentflow.paymentflow.model.UserRole;
 import org.paymentflow.paymentflow.repository.PaymentRequestRepository;
 import org.paymentflow.paymentflow.repository.UserRepository;
+import org.paymentflow.paymentflow.service.PaymentRequestService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,14 +16,15 @@ import java.security.Principal;
 import java.util.List;
 
 @Controller
-public class DashbordAdminController {
-    private UserRepository userRepository;
-    private PaymentRequestRepository paymentRequestRepository;
+public class DashboardAdminController {
+    private final PaymentRequestService paymentRequestService;
+    private final UserRepository userRepository;
+    private final PaymentRequestRepository paymentRequestRepository;
 
-    public DashbordAdminController(UserRepository userRepository, PaymentRequestRepository paymentRequestRepository){
+    public DashboardAdminController(UserRepository userRepository, PaymentRequestRepository paymentRequestRepository, PaymentRequestService paymentRequestService){
         this.userRepository = userRepository;
         this.paymentRequestRepository = paymentRequestRepository;
-
+        this.paymentRequestService = paymentRequestService;
     }
     @GetMapping("/dashboard")
     public String dashboardPage(Model model, Principal principal) {
@@ -31,21 +33,13 @@ public class DashbordAdminController {
 
         int usersCount = users.size();
 
-        System.out.println("Principal: "+ principal.getName());
         User admin = userRepository.findByEmail(principal.getName()).orElseThrow(() -> new RuntimeException("Admin not found"));
         List<PaymentRequest> paymentRequests =
                 paymentRequestRepository.findByCreatedByIdWithReceiver(admin.getId());
-        long pending = paymentRequests.stream().filter(p -> p.getStatus() == PaymentRequestStatus.PENDING).count();
 
-        BigDecimal sum = new BigDecimal("0");
-        for(PaymentRequest p : paymentRequests){
-            sum= sum.add(p.getAmount());
-        }
+        PaymentRequest.PaymentRequestStats stats = paymentRequestService.calculateStats(paymentRequests);
         model.addAttribute("usersCount", usersCount);
-        model.addAttribute("pending", pending);
-        model.addAttribute("sum", sum);
-
-
+        model.addAttribute("stats", stats);
         model.addAttribute("paymentRequests", paymentRequests);
         return "dashboard";
     }

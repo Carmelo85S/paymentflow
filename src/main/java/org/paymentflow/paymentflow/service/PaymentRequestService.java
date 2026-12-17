@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.Optional;
 
 import org.paymentflow.paymentflow.dto.PaymentRequestRq;
+import org.paymentflow.paymentflow.model.PaymentRequestStatus;
 import org.springframework.transaction.annotation.Transactional;
 import org.paymentflow.paymentflow.model.PaymentRequest;
 import org.paymentflow.paymentflow.model.User;
@@ -73,7 +74,7 @@ public class PaymentRequestService {
     }
 
     @Transactional
-    public boolean delete(Long id){
+    public boolean delete(Long id) {
         return paymentRequestRepository.findById(id).map(pr -> {
             paymentRequestRepository.delete(pr);
             return true;
@@ -101,6 +102,30 @@ public class PaymentRequestService {
         paymentRequest.setDescription(form.description());
         paymentRequest.setAmount(form.amount());
     }
+
+    public PaymentRequest.PaymentRequestStats calculateStats(List<PaymentRequest> pr) {
+
+        long pending = pr.stream().filter(p -> p.getStatus() == PaymentRequestStatus.PENDING).count();
+        BigDecimal sumPending = BigDecimal.ZERO;
+        BigDecimal sumPaid = BigDecimal.ZERO;
+        BigDecimal sumExpired = BigDecimal.ZERO;
+
+        for(PaymentRequest p : pr){
+
+            switch(p.getStatus()){
+                case PENDING -> sumPending = sumPending.add(p.getAmount());
+                case PAID -> sumPaid = sumPaid.add(p.getAmount());
+                case EXPIRED -> sumExpired = sumExpired.add(p.getAmount());
+            }
+        }
+
+        return new PaymentRequest.PaymentRequestStats(
+                pending, sumPending, sumPaid, sumExpired
+        );
+
+    }
+
+
 }
 
 

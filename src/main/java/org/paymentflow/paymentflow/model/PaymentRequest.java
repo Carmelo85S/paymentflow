@@ -165,4 +165,11 @@ public class PaymentRequest {
         return createdAt;
     }
 
+    public record PaymentRequestStats(
+            long pending,
+            BigDecimal sumPending,
+            BigDecimal sumPaid,
+            BigDecimal sumExpired
+    ) {}
+
 }

@@ -6,55 +6,150 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <title th:text="${title}">PaymentFlow</title>
 </head>
-<body>
-<h1>Dashbord admin</h1>
+<body class="m-0 min-h-screen bg-nlue-50 font-sans text-cyan-950">
 
-    <tbody>
+<header class="border-b-4 border-cyan-500 bg-blue-950 text-white">
 
-    <p th:text="${usersCount}">"${usersCount}"</p>
+    <div class="mx-auto flex min-h-20 w-11/12 max-w-7xl flex-col items-center justify-between gap-5 py-5 md:flex-row">
 
-    <p th:text="${pending}">"${pending}"</p>
+        <h1 class="text-2xl font-bold">
+            Payment<span class="text-sky-300">Flow</span>
+        </h1>
 
-    <p th:text="${sum}">"${sum}"</p>
-    </tbody>
-    <a th:href="@{/payment-request/new}" class="btn">
-        Create new Payment request
-    </a>
-    <div class="flex-col">
+        <nav class="flex flex-wrap items-center justify-center gap-6">
+            <a th:href="@{/payment-request/new}"
+               class="text-sm text-white hover:text-cyan-300">
+                New request
+            </a>
 
-            <article th:each="paymentRequest : ${paymentRequests}"
-                     class="bg-white p-5 rounded-lg shadow">
+            <form th:action="@{/logout}" method="post">
+                <button class="border-2 border-white bg-blue-100 px-5 py-2 text-sm font-bold text-blue-950 hover:bg-white" type="submit">
+                    Logout
+                </button>
+            </form>
+        </nav>
 
-                <h3 class="text-lg font-semibold text-slate-800"
-                    th:text="${paymentRequest.receiver.name + ' ' + paymentRequest.receiver.lastName}">
-                    Receiver:
-                </h3>
-
-                <p class="text-slate-600 mt-2">
-                    Status:
-                    <span th:text="${paymentRequest.status}">PENDING</span>
-                </p>
-
-
-                <p class="text-slate-600">
-                    Description:
-                    <span th:text="${paymentRequest.description}">
-                    Description
-                </span>
-                </p>
-
-                <p class="text-slate-600">
-                    Amount:
-                    <span th:text="${paymentRequest.amount}">0.00</span>
-                </p>
-
-                <p class="text-slate-600">
-                    Due date:
-                    <span th:text="${paymentRequest.dueDate}">Date</span>
-                </p>
-
-            </article>
-        </div>
     </div>
+
+</header>
+
+
+<section class="mx-auto w-11/12 max-w-7xl py-10">
+
+    <!-- Dashboard heading -->
+    <div class="mb-10">
+        <span class="text-xs font-bold tracking-widest text-cyan-700">
+            ADMIN DASHBOARD
+        </span>
+        <h2 class="mt-3 text-3xl font-bold text-blue-950">
+            Dashboard overview
+        </h2>
+        <p class="mt-2 text-sm text-slate-500">
+            Monitor users and manage your payment requests.
+        </p>
+    </div>
+
+    <!-- Statistics -->
+    <div class="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+        <article class="border border-slate-300 border-t-4 border-t-cyan-600 bg-white p-5">
+            <p class="text-sm text-slate-500">Registered users</p>
+            <strong class="mt-3 block text-3xl font-bold text-blue-950"
+                    th:text="${usersCount}">0</strong>
+        </article>
+
+        <article class="border border-slate-300 border-t-4 border-t-amber-500 bg-white p-5">
+            <p class="text-sm text-slate-500">Pending requests</p>
+            <strong class="mt-3 block text-3xl font-bold text-blue-950"
+                    th:text="${stats.pending}">0</strong>
+            <p class="mt-2 text-sm text-slate-500">
+                <span th:text="${stats.sumPending}">0.00</span> SEK
+            </p>
+        </article>
+
+        <article class="border border-slate-300 border-t-4 border-t-green-600 bg-white p-5">
+            <p class="text-sm text-slate-500">Paid amount</p>
+            <strong class="mt-3 block text-3xl font-bold text-blue-950"
+                    th:text="${stats.sumPaid}">0.00</strong>
+            <p class="mt-2 text-sm text-slate-500">SEK</p>
+        </article>
+
+        <article class="border border-slate-300 border-t-4 border-t-red-600 bg-white p-5">
+            <p class="text-sm text-slate-500">Expired amount</p>
+            <strong class="mt-3 block text-3xl font-bold text-blue-950"
+                    th:text="${stats.sumExpired}">0.00</strong>
+            <p class="mt-2 text-sm text-slate-500">SEK</p>
+        </article>
+
+    </div>
+
+    <!-- Payment requests heading -->
+    <div class="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+            <h3 class="text-xl font-bold text-blue-950">Payment requests</h3>
+            <p class="mt-1 text-sm text-slate-500">
+                Manage and monitor your created requests.
+            </p>
+        </div>
+
+        <a th:href="@{/payment-request/new}"
+           class="inline-block border-2 border-blue-700 bg-blue-700 px-5 py-3 text-center text-sm font-bold text-white hover:bg-blue-950">
+            + Create new request
+        </a>
+    </div>
+
+    <!-- Payment requests list -->
+    <div class="space-y-4 max-h-[45vh] overflow-auto border p-4">
+        <article th:each="paymentRequest : ${paymentRequests}"
+                 class="cursor-pointer border border-slate-300 bg-white p-5 transition-all duration-200 hover:border-cyan-500 hover:shadow-md">
+
+            <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+
+                <div>
+                    <p class="text-lg font-bold text-blue-950"
+                       th:text="${paymentRequest.description}">
+                        Payment description
+                    </p>
+
+                    <p class="mt-2 text-sm text-slate-500">
+                        Receiver:
+                        <span th:text="${paymentRequest.receiver.name + ' ' + paymentRequest.receiver.lastName}">
+                            User name
+                        </span>
+                    </p>
+
+                    <p class="mt-1 text-xs text-slate-400">
+                        Due date:
+                        <span th:text="${paymentRequest.dueDate}">2026-12-31</span>
+                    </p>
+                </div>
+
+                <div class="sm:text-right">
+                    <p class="text-xl font-bold text-blue-950"
+                       th:text="${paymentRequest.amount + ' SEK'}">
+                        0.00 SEK
+                    </p>
+
+                    <span class="mt-2 inline-block px-3 py-1 text-xs font-bold"
+                          th:text="${paymentRequest.status}"
+                          th:classappend="${paymentRequest.status.name() == 'PAID'} ? ' bg-green-100 text-green-700' : (${paymentRequest.status.name() == 'PENDING'} ? ' bg-amber-100 text-amber-700' : (${paymentRequest.status.name() == 'EXPIRED'} ? ' bg-red-100 text-red-700' : ' bg-slate-200 text-slate-700'))">
+                        PENDING
+                    </span>
+                </div>
+
+            </div>
+
+        </article>
+
+        <p th:if="${#lists.isEmpty(paymentRequests)}"
+           class="border border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+            No payment requests created yet.
+        </p>
+
+    </div>
+
+</section>
+
+
 </body>
 </html>
