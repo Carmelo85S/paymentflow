@@ -125,6 +125,13 @@ public class PaymentRequestService {
 
     }
 
+    @Transactional(readOnly = true)
+    public Optional<PaymentRequest> getPaymentRequestWithReceiver(Long id) {
+        return paymentRequestRepository.findByIdWithReceiver(id);
+    }
+
+
+
 
 }
 

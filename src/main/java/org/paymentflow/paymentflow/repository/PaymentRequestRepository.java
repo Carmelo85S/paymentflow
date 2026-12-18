@@ -6,9 +6,11 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface PaymentRequestRepository extends JpaRepository<PaymentRequest, Long> {
     List<PaymentRequest> findByCreatedById(Long adminId);
+
     @Query("""
     SELECT pr
     FROM PaymentRequest pr
@@ -18,4 +20,14 @@ public interface PaymentRequestRepository extends JpaRepository<PaymentRequest, 
     List<PaymentRequest> findByCreatedByIdWithReceiver(
             @Param("adminId") Long adminId
     );
+
+    @Query("""
+    SELECT pr
+    FROM PaymentRequest pr
+    JOIN FETCH pr.receiver
+    WHERE pr.id = :id
+    """)
+    Optional<PaymentRequest> findByIdWithReceiver(@Param("id") Long id);
 }
+
+

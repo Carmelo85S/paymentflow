@@ -2,6 +2,7 @@ package org.paymentflow.paymentflow.controller;
 
 import jakarta.validation.Valid;
 import org.paymentflow.paymentflow.form.PaymentRequestForm;
+import org.paymentflow.paymentflow.model.PaymentRequest;
 import org.paymentflow.paymentflow.model.User;
 import org.paymentflow.paymentflow.repository.UserRepository;
 import org.paymentflow.paymentflow.service.PaymentRequestService;
@@ -10,10 +11,7 @@ import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 import static org.paymentflow.paymentflow.model.UserRole.USER;
 
@@ -67,6 +65,19 @@ public class PaymentRequestController {
         );
 
         return "redirect:/dashboard";
+    }
+
+    @GetMapping("/{id}")
+    public String details(
+            @PathVariable Long id, Model model
+    ){
+        PaymentRequest paymentRequest = paymentRequestService.getPaymentRequestWithReceiver(id).orElse(null);
+        if(paymentRequest == null){
+            return "payment-request/not-found";
+        }
+        System.out.println("ID: "+ id);
+        model.addAttribute("paymentRequest", paymentRequest);
+        return "payment-request/details";
     }
 
 }

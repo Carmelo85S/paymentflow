@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>details</title>
+</head>
+<body>
+<h1 th:text="${paymentRequest.createdAt}">Created at</h1>
+
+<h1 th:text="${paymentRequest.amount}">Amount</h1>
+
+<h1 th:text="${paymentRequest.receiver.name + ' ' + paymentRequest.receiver.lastName}">
+    Receiver
+</h1>
+
+<h1 th:text="${paymentRequest.status}">Status</h1>
+
+<h1 th:text="${paymentRequest.dueDate}">Due date</h1>
+
+
+<a th:href="@{/dashboard}" class="back-link">Back to dashboard</a>
+
+</body>
+</html>
