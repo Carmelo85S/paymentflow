@@ -3,96 +3,189 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Payment Request | PayFlow</title>
-    <!-- Tieni solo quello che esiste davvero nella tua cartella static/css -->
-    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Create Payment Request | PaymentFlow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body>
+<body class="m-0 min-h-screen bg-blue-50 font-sans text-cyan-950">
 
-<header>
-    <div class="container header-content">
-        <h1 class="logo">Payment<span>Flow</span></h1>
+<header class="border-b-4 border-cyan-500 bg-blue-950 text-white">
+    <div class="mx-auto flex min-h-20 w-11/12 max-w-7xl flex-col items-center justify-between gap-5 py-5 md:flex-row">
 
-        <nav>
-            <a th:href="@{/logout}" class="nav-button">Logout</a>
+        <h1 class="text-2xl font-bold">
+            Payment<span class="text-sky-300">Flow</span>
+        </h1>
+
+        <nav class="flex flex-wrap items-center justify-center gap-6">
+            <a th:href="@{/dashboard}"
+               class="text-sm text-white hover:text-cyan-300">
+                Back to dashboard
+            </a>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit"
+                        class="border-2 border-white bg-blue-100 px-5 py-2 text-sm font-bold text-blue-950 hover:bg-white">
+                    Logout
+                </button>
+            </form>
         </nav>
+
     </div>
 </header>
 
-<main class="page-container">
+<main class="mx-auto w-11/12 max-w-7xl py-10">
 
-    <h2 class="page-title">Create Payment Request</h2>
+    <div class="mb-10 text-center">
+        <p class="mb-2 text-xs font-bold uppercase tracking-widest text-cyan-700">
+            PAYMENT MANAGEMENT
+        </p>
 
-    <section class="form-card">
+        <h2 class="text-3xl font-bold text-blue-950">
+            New Payment Request
+        </h2>
 
-        <!-- 1. URL corretto (/payment-request) e collegamento a paymentRequestForm -->
-        <form th:action="@{/payment-request}" th:object="${paymentRequestForm}" method="post">
+        <p class="mt-3 text-sm text-slate-500">
+            Select a recipient and enter the payment details.
+        </p>
+    </div>
 
-            <div class="form-group">
-                <label for="receiverId">Select recipient</label>
+    <div class="flex justify-center">
 
-                <select id="receiverId" th:field="*{receiverId}" required>
-                    <option value="">-- Select user --</option>
+        <section class="w-full max-w-xl border border-slate-200 bg-white p-8 shadow-sm">
 
-                    <option th:each="user : ${users}"
-                            th:value="${user.id}"
-                            th:text="${user.name + ' ' + user.lastName}">
-                    </option>
-                </select>
-                <span class="error-message" th:if="${#fields.hasErrors('receiverId')}" th:errors="*{receiverId}"></span>
+            <div class="mb-8 border-b border-slate-200 pb-5">
+                <h3 class="text-lg font-bold text-blue-950">
+                    Payment details
+                </h3>
+                <p class="mt-1 text-sm text-slate-500">
+                    Complete all fields to create your request.
+                </p>
             </div>
 
-            <div class="form-group">
-                <label for="amount">Amount (SEK)</label>
+            <form th:action="@{/payment-request}"
+                  th:object="${paymentRequestForm}"
+                  method="post"
+                  class="space-y-6">
 
-                <input type="number"
-                       id="amount"
-                       th:field="*{amount}"
-                       min="0.01"
-                       step="0.01"
-                       placeholder="0.00"
-                       required>
-                <span class="error-message" th:if="${#fields.hasErrors('amount')}" th:errors="*{amount}"></span>
+                <div>
+                    <label for="receiverId"
+                           class="mb-2 block text-sm font-semibold text-blue-950">
+                        Recipient
+                    </label>
+
+                    <select id="receiverId"
+                            th:field="*{receiverId}"
+                            required
+                            class="w-full border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-100">
+                        <option value="">-- Select user --</option>
+
+                        <option th:each="user : ${users}"
+                                th:value="${user.id}"
+                                th:text="${user.name + ' ' + user.lastName}">
+                        </option>
+                    </select>
+
+                    <p th:if="${#fields.hasErrors('receiverId')}"
+                       th:errors="*{receiverId}"
+                       class="mt-2 text-sm text-red-600"></p>
+                </div>
+
+                <div>
+                    <label for="amount"
+                           class="mb-2 block text-sm font-semibold text-blue-950">
+                        Amount (SEK)
+                    </label>
+
+                    <input type="number"
+                           id="amount"
+                           th:field="*{amount}"
+                           min="0.01"
+                           step="0.01"
+                           placeholder="0.00"
+                           required
+                           class="w-full border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-100">
+
+                    <p th:if="${#fields.hasErrors('amount')}"
+                       th:errors="*{amount}"
+                       class="mt-2 text-sm text-red-600"></p>
+                </div>
+
+                <div>
+                    <label for="description"
+                           class="mb-2 block text-sm font-semibold text-blue-950">
+                        Description
+                    </label>
+
+                    <input type="text"
+                           id="description"
+                           th:field="*{description}"
+                           maxlength="255"
+                           placeholder="What is this payment for?"
+                           required
+                           class="w-full border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-100">
+
+                    <p th:if="${#fields.hasErrors('description')}"
+                       th:errors="*{description}"
+                       class="mt-2 text-sm text-red-600"></p>
+                </div>
+
+                <div>
+                    <label for="dueDate"
+                           class="mb-2 block text-sm font-semibold text-blue-950">
+                        Due date
+                    </label>
+
+                    <input type="date"
+                           id="dueDate"
+                           th:field="*{dueDate}"
+                           required
+                           class="w-full border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-100">
+
+                    <p th:if="${#fields.hasErrors('dueDate')}"
+                       th:errors="*{dueDate}"
+                       class="mt-2 text-sm text-red-600"></p>
+                </div>
+
+                <div class="border-t border-slate-200 pt-6">
+                    <button type="submit"
+                            class="w-full bg-blue-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-950">
+                        CREATE PAYMENT REQUEST &raquo;
+                    </button>
+                </div>
+
+            </form>
+
+            <div class="mt-6 text-center">
+                <a th:href="@{/dashboard}"
+                   class="text-sm font-semibold text-blue-700 hover:text-blue-950">
+                    &larr; Back to dashboard
+                </a>
             </div>
 
-            <div class="form-group">
-                <label for="description">Description</label>
+        </section>
 
-                <input type="text"
-                       id="description"
-                       th:field="*{description}"
-                       maxlength="255"
-                       placeholder="What is this payment for?"
-                       required>
-                <span class="error-message" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
-            </div>
-
-            <div class="form-group">
-                <label for="dueDate">Due date</label>
-
-                <input type="date"
-                       id="dueDate"
-                       th:field="*{dueDate}"
-                       required>
-                <span class="error-message" th:if="${#fields.hasErrors('dueDate')}" th:errors="*{dueDate}"></span>
-            </div>
-
-            <button type="submit" class="submit-button">
-                CREATE PAYMENT REQUEST &raquo;
-            </button>
-
-        </form>
-
-        <a th:href="@{/dashboard}" class="back-link">Back to dashboard</a>
-
-    </section>
+    </div>
 
 </main>
 
-<footer>
-    <p><strong>PaymentFlow</strong> &copy; 2026</p>
-    <p>Educational demonstration project. No real payments are processed.</p>
+<!-- Footer -->
+<footer class="mt-12 bg-blue-950 px-4 py-8 text-center text-xs leading-relaxed text-slate-300">
+
+    <p>
+        <strong class="text-white">
+            Payment<span class="text-sky-300">Flow</span>
+        </strong>
+        &copy; 2026
+    </p>
+
+    <p class="mt-2">
+        Secure. Simple. Reliable.
+    </p>
+
+    <p class="mt-3 text-cyan-300">
+        Educational demonstration project. No real payments are processed.
+    </p>
+
 </footer>
 
 </body>
