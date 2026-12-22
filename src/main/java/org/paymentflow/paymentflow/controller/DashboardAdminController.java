@@ -1,7 +1,6 @@
 package org.paymentflow.paymentflow.controller;
 
 import org.paymentflow.paymentflow.model.PaymentRequest;
-import org.paymentflow.paymentflow.model.PaymentRequestStatus;
 import org.paymentflow.paymentflow.model.User;
 import org.paymentflow.paymentflow.model.UserRole;
 import org.paymentflow.paymentflow.repository.PaymentRequestRepository;
@@ -11,7 +10,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
-import java.math.BigDecimal;
 import java.security.Principal;
 import java.util.List;
 
@@ -28,7 +26,7 @@ public class DashboardAdminController {
     }
     @GetMapping("/dashboard")
     public String dashboardPage(Model model, Principal principal) {
-
+        paymentRequestService.expireRequest();
         List<User> users = userRepository.findAllUserByRole(UserRole.USER);
 
         int usersCount = users.size();

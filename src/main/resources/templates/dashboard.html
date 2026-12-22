@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <title th:text="${title}">PaymentFlow</title>
 </head>
@@ -23,7 +25,8 @@
             </a>
 
             <form th:action="@{/logout}" method="post">
-                <button class="border-2 border-white bg-blue-100 px-5 py-2 text-sm font-bold text-blue-950 hover:bg-white" type="submit">
+                <button class="border-2 border-white bg-blue-100 px-5 py-2 text-sm font-bold text-blue-950 hover:bg-white"
+                        type="submit">
                     Logout
                 </button>
             </form>
@@ -135,9 +138,23 @@
                         PENDING
                     </span>
                 </div>
-                <a th:href="@{/payment-request/{id}(id=${paymentRequest.id})}">
-                    Details
-                </a>
+                <div class="flex justify-center items-center px-4">
+                    <a th:href="@{/payment-request/{id}(id=${paymentRequest.id})}"
+                       title="View details"
+                       class="inline-flex items-center justify-center p-2 text-red-700 hover:text-red-950 hover:bg-red-100 rounded-lg transition">
+                        <i class="fa-solid fa-trash"></i>
+                    </a>
+                    <a th:href="@{/payment-request/{id}(id=${paymentRequest.id})}"
+                       title="View details"
+                       class="inline-flex items-center justify-center p-2 text-green-700 hover:text-green-950 hover:bg-green-100 rounded-lg transition">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </a>
+                    <a th:href="@{/payment-request/{id}(id=${paymentRequest.id})}"
+                       title="View details"
+                       class="inline-flex items-center justify-center p-2 text-blue-700 hover:text-blue-950 hover:bg-blue-100 rounded-lg transition">
+                        <i class="fa-solid fa-eye"></i>
+                    </a>
+                </div>
             </div>
 
         </article>

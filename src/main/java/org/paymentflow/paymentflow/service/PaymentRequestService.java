@@ -110,19 +110,19 @@ public class PaymentRequestService {
         BigDecimal sumPaid = BigDecimal.ZERO;
         BigDecimal sumExpired = BigDecimal.ZERO;
 
-        for(PaymentRequest p : pr){
+        for (PaymentRequest p : pr) {
 
-            switch(p.getStatus()){
+            switch (p.getStatus()) {
                 case PENDING -> sumPending = sumPending.add(p.getAmount());
                 case PAID -> sumPaid = sumPaid.add(p.getAmount());
                 case EXPIRED -> sumExpired = sumExpired.add(p.getAmount());
+                case CANCELLED -> {}
             }
         }
 
         return new PaymentRequest.PaymentRequestStats(
                 pending, sumPending, sumPaid, sumExpired
         );
-
     }
 
     @Transactional(readOnly = true)
@@ -130,8 +130,17 @@ public class PaymentRequestService {
         return paymentRequestRepository.findByIdWithReceiver(id);
     }
 
+    @Transactional
+    public void expireRequest(){
+        List<PaymentRequest> overDue =
+                paymentRequestRepository
+                        .findByStatusAndDueDateLessThanEqual(PaymentRequestStatus.PENDING, LocalDate.now());
 
+        for(PaymentRequest pr : overDue){
+            pr.markAsExpired();
+        }
 
+    }
 
 }
 

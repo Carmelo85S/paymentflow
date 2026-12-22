@@ -1,24 +1,206 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
-    <title>details</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Payment Request Details | PaymentFlow</title>
 </head>
-<body>
-<h1 th:text="${paymentRequest.createdAt}">Created at</h1>
 
-<h1 th:text="${paymentRequest.amount}">Amount</h1>
+<body class="m-0 min-h-screen bg-blue-50 font-sans text-cyan-950">
 
-<h1 th:text="${paymentRequest.receiver.name + ' ' + paymentRequest.receiver.lastName}">
-    Receiver
-</h1>
+<header class="border-b-4 border-cyan-500 bg-blue-950 text-white">
+    <div class="mx-auto flex min-h-20 w-11/12 max-w-7xl flex-col items-center justify-between gap-5 py-5 md:flex-row">
 
-<h1 th:text="${paymentRequest.status}">Status</h1>
+        <h1 class="text-2xl font-bold">
+            Payment<span class="text-sky-300">Flow</span>
+        </h1>
 
-<h1 th:text="${paymentRequest.dueDate}">Due date</h1>
+        <nav class="flex flex-wrap items-center justify-center gap-6">
+            <a th:href="@{/dashboard}"
+               class="text-sm text-white hover:text-cyan-300">
+                Back to dashboard
+            </a>
 
+            <form th:action="@{/logout}" method="post">
+                <button type="submit"
+                        class="border-2 border-white bg-blue-100 px-5 py-2 text-sm font-bold text-blue-950 hover:bg-white">
+                    Logout
+                </button>
+            </form>
+        </nav>
 
-<a th:href="@{/dashboard}" class="back-link">Back to dashboard</a>
+    </div>
+</header>
+
+<main class="mx-auto w-11/12 max-w-5xl py-10">
+
+    <!-- Page heading -->
+    <div class="mb-8">
+        <p class="mb-2 text-sm font-semibold uppercase tracking-widest text-cyan-700">
+            Payment management
+        </p>
+
+        <h2 class="text-3xl font-bold text-blue-950">
+            Payment Request Details
+        </h2>
+
+        <p class="mt-2 text-sm text-slate-600">
+            Review all information related to this payment request.
+        </p>
+    </div>
+
+    <!-- Main card -->
+    <div class="overflow-hidden border border-blue-200 bg-white shadow-lg">
+
+        <!-- Card header -->
+        <div class="flex flex-col justify-between gap-4 bg-blue-950 px-6 py-6 text-white sm:flex-row sm:items-center">
+
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-widest text-sky-300">
+                    Payment request
+                </p>
+
+                <h3 class="mt-1 text-xl font-bold">
+                    Request #<span th:text="${paymentRequest.id}">23</span>
+                </h3>
+            </div>
+
+            <span th:text="${paymentRequest.status}"
+                  th:classappend="${paymentRequest.status.name() == 'PAID'}
+                  ? ' bg-green-100 text-green-800'
+                  : (${paymentRequest.status.name() == 'PENDING'}
+                  ? ' bg-yellow-100 text-yellow-800'
+                  : ' bg-red-100 text-red-800')"
+                  class="inline-flex w-fit items-center rounded-full px-4 py-2 text-sm font-bold">
+                PENDING
+            </span>
+
+        </div>
+
+        <!-- Amount section -->
+        <div class="border-b border-blue-100 bg-blue-50 px-6 py-8">
+
+            <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">
+                Total amount
+            </p>
+
+            <div class="mt-2 flex items-baseline gap-2">
+                <span class="text-4xl font-bold text-blue-950"
+                      th:text="${#numbers.formatDecimal(paymentRequest.amount, 1, 'COMMA', 2, 'POINT')}">
+                    1,250.00
+                </span>
+
+                <span class="text-lg font-semibold text-cyan-700">
+                    SEK
+                </span>
+            </div>
+
+        </div>
+
+        <!-- Payment information -->
+        <div class="px-6 py-8">
+
+            <h4 class="mb-6 text-lg font-bold text-blue-950">
+                Payment information
+            </h4>
+
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+
+                <!-- Receiver -->
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                        Receiver
+                    </p>
+
+                    <p class="mt-2 text-base font-semibold text-blue-950"
+                       th:text="${paymentRequest.receiver.name + ' ' + paymentRequest.receiver.lastName}">
+                        Thomas Martin
+                    </p>
+                </div>
+
+                <!-- Request ID -->
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                        Request ID
+                    </p>
+
+                    <p class="mt-2 text-base font-semibold text-blue-950"
+                       th:text="${paymentRequest.id}">
+                        23
+                    </p>
+                </div>
+
+                <!-- Created date -->
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                        Created date
+                    </p>
+
+                    <p class="mt-2 text-base font-semibold text-blue-950"
+                       th:text="${#temporals.format(paymentRequest.createdAt, 'dd MMM yyyy')}">
+                        18 Dec 2026
+                    </p>
+                </div>
+
+                <!-- Due date -->
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                        Due date
+                    </p>
+
+                    <p class="mt-2 text-base font-semibold text-blue-950"
+                       th:text="${#temporals.format(paymentRequest.dueDate, 'dd MMM yyyy')}">
+                        30 Dec 2026
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Description -->
+            <div class="mt-8 border-t border-blue-100 pt-6">
+
+                <h4 class="mb-3 text-lg font-bold text-blue-950">
+                    Description
+                </h4>
+
+                <p class="bg-blue-50 p-4 text-sm leading-6 text-slate-700"
+                   th:text="${paymentRequest.description}">
+                    Monthly service payment.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="flex flex-col justify-between gap-4 border-t border-blue-100 bg-slate-50 px-6 py-5 sm:flex-row sm:items-center">
+
+            <p class="text-xs text-slate-500">
+                PaymentFlow · Payment request overview
+            </p>
+
+            <div class="flex flex-wrap gap-3">
+
+                <a th:href="@{/dashboard}"
+                   class="border border-blue-950 px-5 py-2 text-sm font-bold text-blue-950 hover:bg-blue-100">
+                    Back to dashboard
+                </a>
+
+                <button type="button"
+                        onclick="window.print()"
+                        class="bg-blue-950 px-5 py-2 text-sm font-bold text-white hover:bg-blue-800">
+                    Print details
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
 
 </body>
 </html>
