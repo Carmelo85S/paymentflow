@@ -36,7 +36,7 @@ public class PaymentRequestApiController {
             @Valid @RequestBody PaymentRequestRq rq) {
         PaymentRequestRs saved = PaymentRequestRs.from(
                 paymentRequestService.createPaymentRequest(
-                        40L,
+                        70L,
                         rq.receiverId(),
                         rq.amount(),
                         rq.description(),

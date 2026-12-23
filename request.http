@@ -1,0 +1,34 @@
+### Get all payment requests
+GET http://localhost:8080/api/payment-request
+Accept: application/json
+
+### Get payment request by ID
+GET http://localhost:8080/api/payment-request/45
+Accept: application/json
+
+### Create a payment request
+POST http://localhost:8080/api/payment-request
+Accept: application/json
+Content-Type: application/json
+
+{
+  "description": "Monthly test subscription",
+  "amount": 4302.00,
+  "receiverId": 90
+}
+
+### Update a payment request
+PUT http://localhost:8080/api/payment-request/54
+Accept: application/json
+Content-Type: application/json
+
+{
+  "description": "Monthly test subscription",
+  "amount": 40.00,
+  "receiverId": 90
+}
+
+### Delete a payment request
+DELETE http://localhost:8080/api/payment-request/54
+Accept: application/json
+Content-Type: application/json

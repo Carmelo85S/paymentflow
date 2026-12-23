@@ -46,9 +46,9 @@ public class PaymentRequestController {
             return "payment-request-form";
         }
         String email;
-        if(authentication.getPrincipal() instanceof OAuth2User oAuth2User){
+        if (authentication.getPrincipal() instanceof OAuth2User oAuth2User) {
             email = oAuth2User.getAttribute("email");
-        } else{
+        } else {
             email = authentication.getName();
         }
         User admin = userRepository
@@ -70,14 +70,19 @@ public class PaymentRequestController {
     @GetMapping("/{id}")
     public String details(
             @PathVariable Long id, Model model
-    ){
+    ) {
         PaymentRequest paymentRequest = paymentRequestService.getPaymentRequestWithReceiver(id).orElse(null);
-        if(paymentRequest == null){
+        if (paymentRequest == null) {
             return "payment-request/not-found";
         }
-        System.out.println("ID: "+ id);
         model.addAttribute("paymentRequest", paymentRequest);
         return "payment-request/details";
+    }
+
+    @PostMapping("/{id}/delete")
+    public String deletePaymentRequest(@PathVariable Long id) {
+        paymentRequestService.delete(id);
+        return "redirect:/dashboard";
     }
 
 }
