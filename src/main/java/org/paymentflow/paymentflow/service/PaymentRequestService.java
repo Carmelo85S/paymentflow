@@ -10,7 +10,6 @@ import org.paymentflow.paymentflow.model.PaymentRequest;
 import org.paymentflow.paymentflow.model.User;
 import org.paymentflow.paymentflow.model.UserRole;
 import org.paymentflow.paymentflow.repository.PaymentRequestRepository;
-import org.paymentflow.paymentflow.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -109,6 +108,7 @@ public class PaymentRequestService {
         BigDecimal sumPending = BigDecimal.ZERO;
         BigDecimal sumPaid = BigDecimal.ZERO;
         BigDecimal sumExpired = BigDecimal.ZERO;
+        BigDecimal sumCancelled = BigDecimal.ZERO;
 
         for (PaymentRequest p : pr) {
 
@@ -116,12 +116,12 @@ public class PaymentRequestService {
                 case PENDING -> sumPending = sumPending.add(p.getAmount());
                 case PAID -> sumPaid = sumPaid.add(p.getAmount());
                 case EXPIRED -> sumExpired = sumExpired.add(p.getAmount());
-                case CANCELLED -> {}
+                case CANCELLED -> sumCancelled = sumCancelled.add(p.getAmount());
             }
         }
 
         return new PaymentRequest.PaymentRequestStats(
-                pending, sumPending, sumPaid, sumExpired
+                pending, sumPending, sumPaid, sumExpired, sumCancelled
         );
     }
 
@@ -139,9 +139,16 @@ public class PaymentRequestService {
         for(PaymentRequest pr : overDue){
             pr.markAsExpired();
         }
-
     }
 
+    @Transactional
+    public void cancelRequest(Long id){
+        PaymentRequest pr =
+                paymentRequestRepository.findById(id).orElseThrow(()->new IllegalArgumentException(
+                "Payment request not found"
+        ));
+        pr.cancel();
+    }
 }
 
 

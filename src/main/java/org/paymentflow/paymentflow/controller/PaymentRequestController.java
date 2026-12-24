@@ -85,5 +85,11 @@ public class PaymentRequestController {
         return "redirect:/dashboard";
     }
 
+    @PostMapping("/{id}/cancel")
+    public String cancelPaymentRequest(@PathVariable Long id){
+        paymentRequestService.cancelRequest(id);
+        return "redirect:/dashboard";
+    }
+
 }
 

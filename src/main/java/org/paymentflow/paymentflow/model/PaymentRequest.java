@@ -169,7 +169,8 @@ public class PaymentRequest {
             long pending,
             BigDecimal sumPending,
             BigDecimal sumPaid,
-            BigDecimal sumExpired
+            BigDecimal sumExpired,
+            BigDecimal sumCancelled
     ) {}
 
 }
