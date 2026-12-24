@@ -146,7 +146,8 @@
                     </span>
                 </div>
                 <div class="flex justify-center items-center px-4">
-                    <form th:action="@{/payment-request/{id}/cancel(id=${paymentRequest.id})}"
+                    <form th:if="${paymentRequest.status.name() == 'PENDING'}"
+                          th:action="@{/payment-request/{id}/cancel(id=${paymentRequest.id})}"
                           method="post"
                           onsubmit="return confirm('Do you want to cancel this payment request?');">
 
@@ -155,7 +156,8 @@
                             <i class="fa-solid fa-ban"></i>
                         </button>
                     </form>
-                    <a th:href="@{/payment-request/{id}(id=${paymentRequest.id})}"
+                    <a th:if="${paymentRequest.status.name() == 'PENDING' || paymentRequest.status.name() == 'EXPIRED'}"
+                            th:href="@{/payment-request/{id}(id=${paymentRequest.id})}"
                        title="Update"
                        class="inline-flex items-center justify-center p-2 text-green-700 hover:text-green-950 hover:bg-green-100 rounded-lg transition">
                         <i class="fa-solid fa-pen-to-square"></i>
