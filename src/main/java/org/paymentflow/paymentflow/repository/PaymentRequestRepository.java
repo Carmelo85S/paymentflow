@@ -35,9 +35,6 @@ public interface PaymentRequestRepository extends JpaRepository<PaymentRequest, 
             PaymentRequestStatus status,
             LocalDate date
     );
-
-
-
 }
 
 

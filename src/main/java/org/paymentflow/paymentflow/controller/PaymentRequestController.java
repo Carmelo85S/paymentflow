@@ -29,8 +29,18 @@ public class PaymentRequestController {
 
     @GetMapping("/new")
     public String showCreateForm(Model model) {
+
         model.addAttribute("users", userRepository.findAllUserByRole(USER));
         model.addAttribute("paymentRequestForm", new PaymentRequestForm());
+
+        addFormMetaData(
+                model,
+                "New Payment Request",
+                "/payment-request",
+                "Create Payment Request",
+                false,
+                null
+        );
 
         return "payment-request-form";
     }
@@ -90,6 +100,73 @@ public class PaymentRequestController {
         paymentRequestService.cancelRequest(id);
         return "redirect:/dashboard";
     }
+
+    @GetMapping("/{id}/edit")
+    public String showEditForm(@PathVariable Long id, Model model) {
+        PaymentRequest paymentRequest =
+                paymentRequestService.findById(id).orElse(null);
+
+        if (paymentRequest == null) {
+            return "redirect:/not-found";
+        }
+        model.addAttribute("users", userRepository.findAllUserByRole(USER));
+        model.addAttribute(
+                "paymentRequestForm",
+                PaymentRequestForm.from(paymentRequest)
+        );
+        addFormMetaData(
+                model,
+                "Edit Payment Request",
+                "/payment-request/" + id + "/edit",
+                "Save Changes",
+                true,
+                id
+        );
+
+        return "payment-request-form";
+    }
+
+    @PostMapping("/{id}/edit")
+    public String updatePaymentRequest(
+            @PathVariable Long id,
+            @Valid @ModelAttribute("paymentRequestForm") PaymentRequestForm form,
+            BindingResult bindingResult,
+            Model model) {
+
+        if (bindingResult.hasErrors()) {
+
+            model.addAttribute("users", userRepository.findAllUserByRole(USER));
+
+            addFormMetaData(
+                    model,
+                    "Edit Payment Request",
+                    "/payment-request/" + id + "/edit",
+                    "Save Changes",
+                    true,
+                    id
+            );
+
+            return "payment-request-form";
+        }
+
+        paymentRequestService.updatePaymentRequest(
+                id,form
+        );
+
+        return "redirect:/dashboard";
+    }
+
+    private void addFormMetaData(Model model, String title, String action,
+                                 String submitLabel, boolean editing, Long id) {
+        model.addAttribute("formTitle", title);
+        model.addAttribute("formAction", action);
+        model.addAttribute("submitLabel", submitLabel);
+        model.addAttribute("editing", editing);
+        model.addAttribute("paymentRequestId", id);
+    }
+
+
+
 
 }
 

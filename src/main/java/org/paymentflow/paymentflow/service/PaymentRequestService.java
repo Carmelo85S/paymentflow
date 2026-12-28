@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.Optional;
 
 import org.paymentflow.paymentflow.dto.PaymentRequestRq;
+import org.paymentflow.paymentflow.form.PaymentRequestForm;
 import org.paymentflow.paymentflow.model.PaymentRequestStatus;
 import org.springframework.transaction.annotation.Transactional;
 import org.paymentflow.paymentflow.model.PaymentRequest;
@@ -65,7 +66,7 @@ public class PaymentRequestService {
     }
 
     @Transactional
-    public Optional<PaymentRequest> updatePaymentRequest(Long id, PaymentRequestRq form) {
+    public Optional<PaymentRequest> updatePaymentRequest(Long id, PaymentRequestForm form) {
         return paymentRequestRepository.findById(id).map(pr -> {
             copyRequestToPr(form, pr);
             return paymentRequestRepository.save(pr);
@@ -91,15 +92,16 @@ public class PaymentRequestService {
     }
 
     private void copyRequestToPr(
-            PaymentRequestRq form,
+            PaymentRequestForm form,
             PaymentRequest paymentRequest) {
 
-        User receiver = userService.findById(form.receiverId())
+        User receiver = userService.findById(form.getReceiverId())
                 .orElseThrow(() -> new RuntimeException("Receiver not found"));
 
         paymentRequest.setReceiver(receiver);
-        paymentRequest.setDescription(form.description());
-        paymentRequest.setAmount(form.amount());
+        paymentRequest.setDescription(form.getDescription());
+        paymentRequest.setAmount(form.getAmount());
+        paymentRequest.setDueDate(form.getDueDate());
     }
 
     public PaymentRequest.PaymentRequestStats calculateStats(List<PaymentRequest> pr) {
@@ -148,6 +150,10 @@ public class PaymentRequestService {
                 "Payment request not found"
         ));
         pr.cancel();
+    }
+
+    public Optional<PaymentRequest> findById(Long id){
+        return paymentRequestRepository.findById(id);
     }
 }
 

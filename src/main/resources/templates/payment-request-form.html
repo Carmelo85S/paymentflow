@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Payment Request | PaymentFlow</title>
+    <title th:text="${formTitle + ' | PaymentFlow'}">
+        PaymentFlow
+    </title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
@@ -40,7 +42,8 @@
             PAYMENT MANAGEMENT
         </p>
 
-        <h2 class="text-3xl font-bold text-blue-950">
+        <h2 class="text-3xl font-bold text-blue-950"
+            th:text="${formTitle}">
             New Payment Request
         </h2>
 
@@ -61,8 +64,7 @@
                     Complete all fields to create your request.
                 </p>
             </div>
-
-            <form th:action="@{/payment-request}"
+            <form th:action="${formAction}"
                   th:object="${paymentRequestForm}"
                   method="post"
                   class="space-y-6">
@@ -149,7 +151,8 @@
                 <div class="border-t border-slate-200 pt-6">
                     <button type="submit"
                             class="w-full bg-blue-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-950">
-                        CREATE PAYMENT REQUEST &raquo;
+                        <span th:text="${submitLabel}">CREATE PAYMENT REQUEST</span>
+                        &raquo;
                     </button>
                 </div>
 
