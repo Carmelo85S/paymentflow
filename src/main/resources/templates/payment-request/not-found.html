@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Payment Request Details | PaymentFlow</title>
+</head>
+
+<body class="m-0 min-h-screen bg-blue-50 font-sans text-cyan-950">
+
+<header class="border-b-4 border-cyan-500 bg-blue-950 text-white">
+    <div class="mx-auto flex min-h-20 w-11/12 max-w-7xl flex-col items-center justify-between gap-5 py-5 md:flex-row">
+
+        <h1 class="text-2xl font-bold">
+            Payment<span class="text-sky-300">Flow</span>
+        </h1>
+
+        <nav class="flex flex-wrap items-center justify-center gap-6">
+            <a th:href="@{/dashboard}"
+               class="text-sm text-white hover:text-cyan-300">
+                Back to dashboard
+            </a>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit"
+                        class="border-2 border-white bg-blue-100 px-5 py-2 text-sm font-bold text-blue-950 hover:bg-white">
+                    Logout
+                </button>
+            </form>
+        </nav>
+
+    </div>
+</header>
+<main class="mx-auto flex min-h-[calc(100vh-100px)] w-11/12 max-w-5xl flex-col items-center justify-center py-10 text-center">
+
+    <img th:src="@{/images/not-found.png}"
+         alt="Payment request not found"
+         class="mb-6 w-full max-w-xs">
+
+    <h2 class="text-3xl font-bold text-blue-950">
+        Payment Request Not Found
+    </h2>
+
+    <p class="mt-2 max-w-lg text-sm text-slate-600">
+        The payment request you are looking for could not be found.
+        It may have been deleted or may no longer be available.
+    </p>
+
+    <a th:href="@{/dashboard}"
+       class="mt-6 border-2 border-blue-950 bg-blue-950 px-6 py-3 text-sm font-bold text-white hover:bg-blue-900">
+        Back to Dashboard
+    </a>
+
+</main>
+</body>
+</html>
