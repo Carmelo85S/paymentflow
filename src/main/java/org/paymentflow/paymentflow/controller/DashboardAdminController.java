@@ -41,4 +41,17 @@ public class DashboardAdminController {
         model.addAttribute("paymentRequests", paymentRequests);
         return "dashboard";
     }
+
+    @GetMapping("/admin/see-all-users")
+    public String seeAllUsers(Model model){
+        List<User> users = userRepository
+                .findAll()
+                .stream()
+                .filter(user -> user.getRole().equals(UserRole.USER))
+                .toList();
+
+        model.addAttribute("users", users);
+
+        return "see-all-users";
+    }
 }
