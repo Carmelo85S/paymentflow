@@ -43,7 +43,7 @@ public class PaymentRequest {
     }
 
     public PaymentRequest(User createdBy, User receiver, BigDecimal amount, String description, LocalDate dueDate) {
-        if(createdBy == null){
+        if (createdBy == null) {
             throw new IllegalArgumentException(" Created by can not be null");
         }
 
@@ -68,7 +68,7 @@ public class PaymentRequest {
     }
 
     public void setReceiver(User receiver) {
-        if(receiver == null){
+        if (receiver == null) {
             throw new IllegalArgumentException(" Receiver can not be null");
         }
         this.receiver = receiver;
@@ -79,7 +79,7 @@ public class PaymentRequest {
     }
 
     public void setAmount(BigDecimal amount) {
-        if (status != null && status != PaymentRequestStatus.PENDING) {
+        if (status != null && status != PaymentRequestStatus.PENDING && status != PaymentRequestStatus.EXPIRED) {
             throw new IllegalStateException(
                     "Cannot modify amount after payment request processing has started"
             );
@@ -99,11 +99,11 @@ public class PaymentRequest {
     }
 
     public void setDescription(String description) {
-        if(description == null || description.isBlank()){
+        if (description == null || description.isBlank()) {
             throw new IllegalArgumentException(" Descriptios can not be empty.");
         }
 
-        if(description.length() > 255){
+        if (description.length() > 255) {
             throw new IllegalArgumentException(" Description can not exceed 255 characters.");
         }
         this.description = description;
@@ -114,19 +114,19 @@ public class PaymentRequest {
     }
 
 
-    public void markAsPaid(){
-        if(status != PaymentRequestStatus.PENDING){
+    public void markAsPaid() {
+        if (status != PaymentRequestStatus.PENDING) {
             throw new IllegalStateException(" Request is not pending.");
         }
         this.status = PaymentRequestStatus.PAID;
     }
 
-    public void markAsExpired(){
-        if(status != PaymentRequestStatus.PENDING){
+    public void markAsExpired() {
+        if (status != PaymentRequestStatus.PENDING) {
             throw new IllegalStateException(" Only pending request can expire.");
         }
 
-        if(LocalDate.now().isBefore(dueDate)){
+        if (LocalDate.now().isBefore(dueDate)) {
             throw new IllegalStateException(" Payment request has not reached its due date");
         }
 
@@ -149,16 +149,27 @@ public class PaymentRequest {
     }
 
     public void setDueDate(LocalDate dueDate) {
-        if(dueDate == null){
+        if (dueDate == null) {
             throw new IllegalArgumentException(" Due date can not be null");
         }
 
-        if(!dueDate.isAfter(LocalDate.now())){
+        if (!dueDate.isAfter(LocalDate.now())) {
             throw new IllegalArgumentException(
                     " Due date must be in the future."
             );
         }
+
+        if (status != PaymentRequestStatus.PENDING
+                && status != PaymentRequestStatus.EXPIRED) {
+            throw new IllegalStateException(
+                    "Cannot modify due date for a processed payment request"
+            );
+        }
         this.dueDate = dueDate;
+
+        if (status == PaymentRequestStatus.EXPIRED) {
+            this.status = PaymentRequestStatus.PENDING;
+        }
     }
 
     public LocalDateTime getCreatedAt() {
@@ -171,6 +182,7 @@ public class PaymentRequest {
             BigDecimal sumPaid,
             BigDecimal sumExpired,
             BigDecimal sumCancelled
-    ) {}
+    ) {
+    }
 
 }

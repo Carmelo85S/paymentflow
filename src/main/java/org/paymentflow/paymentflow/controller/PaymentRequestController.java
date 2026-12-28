@@ -134,7 +134,6 @@ public class PaymentRequestController {
             Model model) {
 
         if (bindingResult.hasErrors()) {
-
             model.addAttribute("users", userRepository.findAllUserByRole(USER));
 
             addFormMetaData(
