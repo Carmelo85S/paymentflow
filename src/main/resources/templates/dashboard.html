@@ -157,8 +157,8 @@
                         </button>
                     </form>
                     <a th:if="${paymentRequest.status.name() == 'PENDING' || paymentRequest.status.name() == 'EXPIRED'}"
-                            th:href="@{/payment-request/{id}(id=${paymentRequest.id})}"
-                       title="Update"
+                       th:href="@{/payment-request/{id}/edit(id=${paymentRequest.id})}"
+                       title="Edit"
                        class="inline-flex items-center justify-center p-2 text-green-700 hover:text-green-950 hover:bg-green-100 rounded-lg transition">
                         <i class="fa-solid fa-pen-to-square"></i>
                     </a>

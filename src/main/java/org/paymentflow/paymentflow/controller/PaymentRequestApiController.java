@@ -3,6 +3,7 @@ package org.paymentflow.paymentflow.controller;
 import jakarta.validation.Valid;
 import org.paymentflow.paymentflow.dto.PaymentRequestRq;
 import org.paymentflow.paymentflow.dto.PaymentRequestRs;
+import org.paymentflow.paymentflow.form.PaymentRequestForm;
 import org.paymentflow.paymentflow.service.PaymentRequestService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -49,8 +50,8 @@ public class PaymentRequestApiController {
 
     @PutMapping("/{id}")
     public PaymentRequestRs update(
-            @Valid @PathVariable Long id, @RequestBody PaymentRequestRq rq) {
-        return paymentRequestService.updatePaymentRequest(id, rq).map(PaymentRequestRs::from)
+            @Valid @PathVariable Long id, @RequestBody PaymentRequestForm form) {
+        return paymentRequestService.updatePaymentRequest(id, form).map(PaymentRequestRs::from)
                 .orElseThrow(() -> new IllegalArgumentException("Exception"));
     }
 
