@@ -164,9 +164,5 @@ public class PaymentRequestController {
         model.addAttribute("editing", editing);
         model.addAttribute("paymentRequestId", id);
     }
-
-
-
-
 }
 
