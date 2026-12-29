@@ -183,7 +183,7 @@ public class SecurityConfig {
                         .loginPage("/login")
                         .usernameParameter("email")
                         .passwordParameter("password")
-                        .defaultSuccessUrl("/logged", true)
+                        .defaultSuccessUrl("/user", true)
                         .failureUrl("/login?error")
                         .permitAll()
                 )
