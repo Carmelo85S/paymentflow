@@ -1,6 +1,7 @@
 package org.paymentflow.paymentflow.controller;
 
 import org.paymentflow.paymentflow.model.PaymentRequest;
+import org.paymentflow.paymentflow.model.PaymentRequestStatus;
 import org.paymentflow.paymentflow.model.User;
 import org.paymentflow.paymentflow.repository.UserRepository;
 import org.paymentflow.paymentflow.service.PaymentRequestService;
@@ -41,13 +42,27 @@ public class DashboardUserController {
         User user = userService.findByMail(email)
                 .orElseThrow(() -> new IllegalStateException("User not found"));
 
-        List<PaymentRequest> myPaymentRequest = paymentRequestService.getRequestsByUserId(user.getId()).stream().toList();
+        List<PaymentRequest> allMine = paymentRequestService.getRequestsByUserId(user.getId());
 
-        System.out.println(myPaymentRequest.size());
+        long pendingCount = allMine.stream()
+                .filter(p -> p.getStatus() == PaymentRequestStatus.PENDING)
+                .count();
+
+        long expiredCount = allMine.stream()
+                .filter(p -> p.getStatus() == PaymentRequestStatus.EXPIRED)
+                .count();
+
+        long paidCount = allMine.stream()
+                .filter(p -> p.getStatus() == PaymentRequestStatus.PAID)
+                .count();
+
         model.addAttribute("isLogged", true);
         model.addAttribute("name", user.getName());
         model.addAttribute("lastName", user.getLastName());
         model.addAttribute("email", user.getEmail());
+        model.addAttribute("myPending", pendingCount);
+        model.addAttribute("myExpired", expiredCount);
+        model.addAttribute("myPaid", paidCount);
 
         return "user";
     }
