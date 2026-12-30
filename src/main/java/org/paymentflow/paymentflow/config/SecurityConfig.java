@@ -183,7 +183,17 @@ public class SecurityConfig {
                         .loginPage("/login")
                         .usernameParameter("email")
                         .passwordParameter("password")
-                        .defaultSuccessUrl("/user", true)
+                        .successHandler((request, response, authentication) -> {
+
+                            boolean isAdmin = authentication.getAuthorities().stream()
+                                    .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
+
+                            if (isAdmin) {
+                                response.sendRedirect("/dashboard");
+                            } else {
+                                response.sendRedirect("/user/dashboard");
+                            }
+                        })
                         .failureUrl("/login?error")
                         .permitAll()
                 )

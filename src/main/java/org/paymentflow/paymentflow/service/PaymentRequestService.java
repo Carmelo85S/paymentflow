@@ -3,7 +3,6 @@ package org.paymentflow.paymentflow.service;
 import java.time.LocalDate;
 import java.util.Optional;
 
-import org.paymentflow.paymentflow.dto.PaymentRequestRq;
 import org.paymentflow.paymentflow.form.PaymentRequestForm;
 import org.paymentflow.paymentflow.model.PaymentRequestStatus;
 import org.springframework.transaction.annotation.Transactional;
@@ -67,8 +66,10 @@ public class PaymentRequestService {
 
     @Transactional
     public Optional<PaymentRequest> updatePaymentRequest(Long id, PaymentRequestForm form) {
-        return paymentRequestRepository.findById(id).map(pr -> {
-            copyRequestToPr(form, pr);
+        return paymentRequestRepository
+                .findById(id)
+                .map(pr -> {
+                    copyRequestToPr(form, pr);
             return paymentRequestRepository.save(pr);
         });
     }
@@ -105,7 +106,6 @@ public class PaymentRequestService {
     }
 
     public PaymentRequest.PaymentRequestStats calculateStats(List<PaymentRequest> pr) {
-
         long pending = pr.stream().filter(p -> p.getStatus() == PaymentRequestStatus.PENDING).count();
         BigDecimal sumPending = BigDecimal.ZERO;
         BigDecimal sumPaid = BigDecimal.ZERO;
@@ -136,7 +136,10 @@ public class PaymentRequestService {
     public void expireRequest(){
         List<PaymentRequest> overDue =
                 paymentRequestRepository
-                        .findByStatusAndDueDateLessThanEqual(PaymentRequestStatus.PENDING, LocalDate.now());
+                        .findByStatusAndDueDateLessThanEqual(
+                                PaymentRequestStatus.PENDING,
+                                LocalDate.now()
+                        );
 
         for(PaymentRequest pr : overDue){
             pr.markAsExpired();
@@ -152,6 +155,7 @@ public class PaymentRequestService {
         pr.cancel();
     }
 
+    @Transactional(readOnly = true)
     public Optional<PaymentRequest> findById(Long id){
         return paymentRequestRepository.findById(id);
     }

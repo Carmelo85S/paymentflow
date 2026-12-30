@@ -3,11 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
     <script src="https://cdn.tailwindcss.com"></script>
-    <title th:text="${title}">PaymentFlow</title>
+
+    <title>PaymentFlow - User Dashboard</title>
 </head>
+
 <body class="m-0 min-h-screen bg-blue-50 font-sans text-cyan-950">
 
 <header class="border-b-4 border-cyan-500 bg-blue-950 text-white">
@@ -26,26 +30,33 @@
                     Logout
                 </button>
             </form>
+
         </nav>
 
     </div>
 
 </header>
 
+<main class="mx-auto w-11/12 max-w-7xl py-10">
 
-<section class="mx-auto w-11/12 max-w-7xl py-10">
-
-    <div class="mb-10">
+    <section class="mb-10">
         <span class="text-xs font-bold tracking-widest text-cyan-700">
             USER DASHBOARD
         </span>
+
         <h2 class="mt-3 text-3xl font-bold text-blue-950">
-            User overview
+            Welcome,
+            <span th:text="${name}">User</span>
         </h2>
+
         <p class="mt-2 text-sm text-slate-500">
-            Monitor users and manage your payment requests.
+            View your payment requests and monitor their status.
         </p>
-    </div>
-</section>
+    </section>
+
+    <!-- Payment request overview will go here -->
+
+</main>
+
 </body>
 </html>
