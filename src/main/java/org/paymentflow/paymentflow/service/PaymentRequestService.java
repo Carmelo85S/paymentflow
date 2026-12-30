@@ -92,6 +92,12 @@ public class PaymentRequestService {
         return paymentRequestRepository.findById(id);
     }
 
+    @Transactional(readOnly = true)
+    public List<PaymentRequest> getRequestsByUserId(Long userId) {
+        return paymentRequestRepository.findByReceiverId(userId);
+    }
+
+
     private void copyRequestToPr(
             PaymentRequestForm form,
             PaymentRequest paymentRequest) {

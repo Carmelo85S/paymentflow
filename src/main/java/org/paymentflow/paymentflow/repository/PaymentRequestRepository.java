@@ -13,6 +13,8 @@ import java.util.Optional;
 public interface PaymentRequestRepository extends JpaRepository<PaymentRequest, Long> {
     List<PaymentRequest> findByCreatedById(Long adminId);
 
+    List<PaymentRequest> findByReceiverId(Long receiverId);
+
     @Query("""
     SELECT pr
     FROM PaymentRequest pr

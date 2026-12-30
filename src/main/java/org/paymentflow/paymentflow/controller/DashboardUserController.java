@@ -1,7 +1,10 @@
 package org.paymentflow.paymentflow.controller;
 
+import org.paymentflow.paymentflow.model.PaymentRequest;
 import org.paymentflow.paymentflow.model.User;
 import org.paymentflow.paymentflow.repository.UserRepository;
+import org.paymentflow.paymentflow.service.PaymentRequestService;
+import org.paymentflow.paymentflow.service.UserService;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Controller;
@@ -9,14 +12,19 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import java.util.List;
+import java.util.Optional;
+
 @Controller
 @RequestMapping("/user/dashboard")
 public class DashboardUserController {
 
-    private final UserRepository userRepository;
+    private final UserService userService;
+    private final PaymentRequestService paymentRequestService;
 
-    public DashboardUserController(UserRepository userRepository) {
-        this.userRepository = userRepository;
+    public DashboardUserController(UserService userService, PaymentRequestService paymentRequestService) {
+        this.userService = userService;
+        this.paymentRequestService = paymentRequestService;
     }
 
     @GetMapping
@@ -30,9 +38,12 @@ public class DashboardUserController {
             email = authentication.getName();
         }
 
-        User user = userRepository.findByEmail(email)
+        User user = userService.findByMail(email)
                 .orElseThrow(() -> new IllegalStateException("User not found"));
 
+        List<PaymentRequest> myPaymentRequest = paymentRequestService.getRequestsByUserId(user.getId()).stream().toList();
+
+        System.out.println(myPaymentRequest.size());
         model.addAttribute("isLogged", true);
         model.addAttribute("name", user.getName());
         model.addAttribute("lastName", user.getLastName());
