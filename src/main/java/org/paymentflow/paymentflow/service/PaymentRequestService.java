@@ -97,7 +97,6 @@ public class PaymentRequestService {
         return paymentRequestRepository.findByReceiverId(userId);
     }
 
-
     private void copyRequestToPr(
             PaymentRequestForm form,
             PaymentRequest paymentRequest) {

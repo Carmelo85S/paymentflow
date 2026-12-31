@@ -63,6 +63,7 @@ public class DashboardUserController {
         model.addAttribute("myPending", pendingCount);
         model.addAttribute("myExpired", expiredCount);
         model.addAttribute("myPaid", paidCount);
+        model.addAttribute("allMine", allMine);
 
         return "user";
     }

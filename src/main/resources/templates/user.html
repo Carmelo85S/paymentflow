@@ -75,6 +75,25 @@
         </article>
 
     </div>
+    <div class="max-w-80 shrink-0 p-4 rounded-lg" th:each="pr : ${allMine}">
+        <p class="text-lg font-bold text-blue-950"
+           th:text="${pr.description}">
+            Payment description
+        </p>
+
+        <p class="mt-2 text-sm text-slate-500">
+            Amount:
+            <span th:text="${pr.amount}">
+                Amount
+            </span>
+        </p>
+
+        <p class="mt-1 text-xs text-slate-400">
+            Status:
+            <span th:text="${pr.status}">Status</span>
+        </p>
+    </div>
+
 </main>
 
 </body>

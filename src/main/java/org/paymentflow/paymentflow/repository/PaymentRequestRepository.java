@@ -16,27 +16,28 @@ public interface PaymentRequestRepository extends JpaRepository<PaymentRequest, 
     List<PaymentRequest> findByReceiverId(Long receiverId);
 
     @Query("""
-    SELECT pr
-    FROM PaymentRequest pr
-    JOIN FETCH pr.receiver
-    WHERE pr.createdBy.id = :adminId
-""")
+                SELECT pr
+                FROM PaymentRequest pr
+                JOIN FETCH pr.receiver
+                WHERE pr.createdBy.id = :adminId
+            """)
     List<PaymentRequest> findByCreatedByIdWithReceiver(
             @Param("adminId") Long adminId
     );
 
     @Query("""
-    SELECT pr
-    FROM PaymentRequest pr
-    JOIN FETCH pr.receiver
-    WHERE pr.id = :id
-    """)
+            SELECT pr
+            FROM PaymentRequest pr
+            JOIN FETCH pr.receiver
+            WHERE pr.id = :id
+            """)
     Optional<PaymentRequest> findByIdWithReceiver(@Param("id") Long id);
 
     List<PaymentRequest> findByStatusAndDueDateLessThanEqual(
             PaymentRequestStatus status,
             LocalDate date
     );
+
 }
 
 
