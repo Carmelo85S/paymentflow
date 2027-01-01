@@ -1,16 +1,21 @@
 package org.paymentflow.paymentflow.controller;
 
+import jakarta.persistence.EntityNotFoundException;
 import org.paymentflow.paymentflow.model.PaymentRequest;
 import org.paymentflow.paymentflow.model.PaymentRequestStatus;
 import org.paymentflow.paymentflow.model.User;
 import org.paymentflow.paymentflow.repository.UserRepository;
 import org.paymentflow.paymentflow.service.PaymentRequestService;
+import org.paymentflow.paymentflow.service.PaymentService;
 import org.paymentflow.paymentflow.service.UserService;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Controller;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.List;
@@ -22,10 +27,12 @@ public class DashboardUserController {
 
     private final UserService userService;
     private final PaymentRequestService paymentRequestService;
+    private final PaymentService paymentService;
 
-    public DashboardUserController(UserService userService, PaymentRequestService paymentRequestService) {
+    public DashboardUserController(UserService userService, PaymentRequestService paymentRequestService, PaymentService paymentService) {
         this.userService = userService;
         this.paymentRequestService = paymentRequestService;
+        this.paymentService = paymentService;
     }
 
     @GetMapping
@@ -57,10 +64,6 @@ public class DashboardUserController {
                 .filter(p -> p.getStatus() == PaymentRequestStatus.PAID)
                 .count();
 
-        List<PaymentRequest> createdBy = paymentRequestService.findByReceiverIdWithUsers(user.getId());
-        for(PaymentRequest pr : createdBy){
-            System.out.println("CREATED BY: " + pr.getCreatedBy().getName());
-        };
         model.addAttribute("isLogged", true);
         model.addAttribute("name", user.getName());
         model.addAttribute("lastName", user.getLastName());
@@ -71,5 +74,11 @@ public class DashboardUserController {
         model.addAttribute("allMine", allMine);
 
         return "user";
+    }
+
+    @PostMapping("/pay/{id}")
+    public String startPayment(@PathVariable Long id) {
+        paymentService.startPayment(id);
+        return "redirect:/user/dashboard";
     }
 }

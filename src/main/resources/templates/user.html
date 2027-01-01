@@ -98,7 +98,15 @@
             Status:
             <span th:text="${pr.status}">Status</span>
         </p>
+        <form th:if="${pr.status.name() == 'PENDING'}"
+              th:action="@{/user/dashboard/pay/{id}(id=${pr.id})}"
+              method="post">
 
+            <button type="submit"
+                    class="bg-blue-950 px-5 py-2 text-sm font-bold text-white hover:bg-blue-800">
+                Pay
+            </button>
+        </form>
     </div>
 
 </main>
