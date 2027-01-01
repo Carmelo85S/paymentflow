@@ -1,6 +1,7 @@
 package org.paymentflow.paymentflow.controller;
 
 import jakarta.persistence.EntityNotFoundException;
+import org.paymentflow.paymentflow.model.Payment;
 import org.paymentflow.paymentflow.model.PaymentRequest;
 import org.paymentflow.paymentflow.model.PaymentRequestStatus;
 import org.paymentflow.paymentflow.model.User;
@@ -78,7 +79,10 @@ public class DashboardUserController {
 
     @PostMapping("/pay/{id}")
     public String startPayment(@PathVariable Long id) {
-        paymentService.startPayment(id);
+        Payment payment = paymentService.startPayment(id);
+
+        paymentService.completePayment(payment.getId());
+
         return "redirect:/user/dashboard";
     }
 }
