@@ -42,7 +42,8 @@ public class DashboardUserController {
         User user = userService.findByMail(email)
                 .orElseThrow(() -> new IllegalStateException("User not found"));
 
-        List<PaymentRequest> allMine = paymentRequestService.getRequestsByUserId(user.getId());
+        List<PaymentRequest> allMine =
+                paymentRequestService.findByReceiverIdWithUsers(user.getId());
 
         long pendingCount = allMine.stream()
                 .filter(p -> p.getStatus() == PaymentRequestStatus.PENDING)
@@ -56,6 +57,10 @@ public class DashboardUserController {
                 .filter(p -> p.getStatus() == PaymentRequestStatus.PAID)
                 .count();
 
+        List<PaymentRequest> createdBy = paymentRequestService.findByReceiverIdWithUsers(user.getId());
+        for(PaymentRequest pr : createdBy){
+            System.out.println("CREATED BY: " + pr.getCreatedBy().getName());
+        };
         model.addAttribute("isLogged", true);
         model.addAttribute("name", user.getName());
         model.addAttribute("lastName", user.getLastName());

@@ -70,8 +70,8 @@ public class PaymentRequestService {
                 .findById(id)
                 .map(pr -> {
                     copyRequestToPr(form, pr);
-            return paymentRequestRepository.save(pr);
-        });
+                    return paymentRequestRepository.save(pr);
+                });
     }
 
     @Transactional
@@ -138,7 +138,7 @@ public class PaymentRequestService {
     }
 
     @Transactional
-    public void expireRequest(){
+    public void expireRequest() {
         List<PaymentRequest> overDue =
                 paymentRequestRepository
                         .findByStatusAndDueDateLessThanEqual(
@@ -146,23 +146,28 @@ public class PaymentRequestService {
                                 LocalDate.now()
                         );
 
-        for(PaymentRequest pr : overDue){
+        for (PaymentRequest pr : overDue) {
             pr.markAsExpired();
         }
     }
 
     @Transactional
-    public void cancelRequest(Long id){
+    public void cancelRequest(Long id) {
         PaymentRequest pr =
-                paymentRequestRepository.findById(id).orElseThrow(()->new IllegalArgumentException(
-                "Payment request not found"
-        ));
+                paymentRequestRepository.findById(id).orElseThrow(() -> new IllegalArgumentException(
+                        "Payment request not found"
+                ));
         pr.cancel();
     }
 
     @Transactional(readOnly = true)
-    public Optional<PaymentRequest> findById(Long id){
+    public Optional<PaymentRequest> findById(Long id) {
         return paymentRequestRepository.findById(id);
+    }
+
+    @Transactional(readOnly = true)
+    public List<PaymentRequest> findByReceiverIdWithUsers(Long id) {
+        return paymentRequestRepository.findByReceiverIdWithUsers(id);
     }
 }
 

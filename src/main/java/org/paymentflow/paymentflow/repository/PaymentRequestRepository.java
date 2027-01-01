@@ -2,6 +2,7 @@ package org.paymentflow.paymentflow.repository;
 
 import org.paymentflow.paymentflow.model.PaymentRequest;
 import org.paymentflow.paymentflow.model.PaymentRequestStatus;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -36,6 +37,17 @@ public interface PaymentRequestRepository extends JpaRepository<PaymentRequest, 
     List<PaymentRequest> findByStatusAndDueDateLessThanEqual(
             PaymentRequestStatus status,
             LocalDate date
+    );
+
+    @Query("""
+        SELECT pr
+        FROM PaymentRequest pr
+        JOIN FETCH pr.receiver
+        JOIN FETCH pr.createdBy
+        WHERE pr.receiver.id = :receiverId
+        """)
+    List<PaymentRequest> findByReceiverIdWithUsers(
+            @Param("receiverId") Long receiverId
     );
 
 }
